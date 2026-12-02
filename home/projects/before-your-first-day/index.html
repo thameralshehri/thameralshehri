@@ -280,6 +280,20 @@ footer{color:var(--muted);padding:20px 0 30px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;transition-delay:0s!important}.rv{opacity:1;transform:none}}
 </style>
 <script data-goatcounter="https://thameralshehri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.pm{margin-top:40px;display:grid;gap:36px}
+.pm-sec>.k{display:block;margin-bottom:14px;font-weight:700}
+.pm-when{font-size:1.15rem;line-height:1.9;margin:0}
+.pm-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pm-t{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.pm-t b{display:block;font-size:1.05rem;margin-bottom:6px}
+.pm-t p{margin:0;font-size:.98rem;line-height:1.8;opacity:.88}
+.pm-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pm-steps li{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.pm-steps li span{flex:none;width:34px;height:34px;border-radius:50%;background:#14233A;color:#E8CD8A;display:grid;place-items:center;font-weight:700}
+.pm-steps li p{margin:0;line-height:1.85;padding-top:3px}
+.pm-note{margin:0;font-size:1rem;line-height:1.9;border-inline-start:3px solid var(--gold);padding-inline-start:16px;opacity:.9}
+</style>
 </head>
 <body>
 <header class="hdr"><div class="wrap">
@@ -344,7 +358,99 @@ const PROJECTS=[
    }
   ],
   "date": "2026-12-02",
-  "pdf": "/files/hr-hub/HR_Hub_Overview.pdf"
+  "pdf": "/files/hr-hub/HR_Hub_Overview.pdf",
+  "more": {
+   "when": {
+    "ar": "بدأته في ٢٤ نوفمبر ٢٠٢٦، وخلال أسبوع تقريبًا صار شغّال وبدأت أستخدمه في توظيف حقيقي. بنيته بنفسي جنب شغلي اليومي، بدون مبرمج وبدون ميزانية.",
+    "en": "I started on 24 November 2026, and within about a week it was live and in use for real hiring. I built it myself alongside my daily work, with no developer and no budget."
+   },
+   "tools": [
+    {
+     "n": "Microsoft SharePoint",
+     "ar": "قلب المشروع. موقع داخلي للشركة فيه صفحات الأقسام الثلاثة، وقوائم (Lists) تشبه جداول Excel بس مربوطة ببعض: الطلبات، والمرشحين، والموافقات، والموظفين، ومهام التهيئة. ومكتبة ملفات لكل موظف.",
+     "en": "The core of the project. An internal company site with a page for each of the three sections, and Lists that work like connected Excel tables: requests, candidates, approvals, employees and onboarding tasks. Plus a document library with a folder for each employee."
+    },
+    {
+     "n": "Microsoft Bookings",
+     "ar": "لحجز مواعيد المقابلات. صفحة حجز مربوطة بتقويم المدير والموارد البشرية، أرسل رابطها للمرشح فيشوف الأوقات الفاضية فعلًا ويختار، وتوصل دعوة التقويم للكل تلقائيًا.",
+     "en": "For booking interviews. A booking page linked to the hiring manager's and HR's calendars. The candidate gets one link, sees the times that are actually free and picks one, and the calendar invite reaches everyone automatically."
+    },
+    {
+     "n": "Outlook",
+     "ar": "للإيميلات والتقويم. أزرار داخل القوائم تفتح مسودة إيميل جاهزة للمسؤول عن كل مهمة، أراجعها وبعدين أرسلها بنفسي.",
+     "en": "For email and calendars. Buttons inside the lists open a ready email draft to the owner of each task, which I review and send myself."
+    },
+    {
+     "n": "Microsoft 365",
+     "ar": "الحساب اللي يجمع كل الأدوات. كل البيانات داخل حساب الشركة، وما يدخلها إلا موظفين الشركة بحساباتهم.",
+     "en": "The account that holds everything together. All data stays inside the company's account, and only company employees can open it with their own accounts."
+    }
+   ],
+   "steps": [
+    {
+     "ar": "رسمت الرحلة على ورق: من لحظة ما المدير يطلب موظف، لين قرار نهاية فترة التجربة. وقسمتها لثلاث أقسام: التوظيف، والتهيئة، والأداء.",
+     "en": "I mapped the journey on paper, from the moment a manager asks for a hire to the probation decision, and split it into three sections: recruitment, onboarding and performance."
+    },
+    {
+     "ar": "أنشأت موقع SharePoint جديد من نوع Communication site وسميته HR Hub، وحددت مين يقدر يدخله.",
+     "en": "I created a new SharePoint Communication site called HR Hub and set who can access it."
+    },
+    {
+     "ar": "سويت قائمة (List) لكل نوع بيانات: الطلبات، والمرشحين، والموافقات، والموظفين، ومهام التهيئة، وقواعد المستندات، وبنك المواهب.",
+     "en": "I created a List for each type of data: requests, candidates, approvals, employees, onboarding tasks, document rules and a talent pool."
+    },
+    {
+     "ar": "ربطت القوائم ببعض برقم الطلب (عمود Lookup)، عشان أي مرشح أو موظف تعرف من أي طلب جا.",
+     "en": "I linked the lists through the request ID (a Lookup column), so every candidate and employee shows which request they came from."
+    },
+    {
+     "ar": "سويت عرض (View) لكل خطوة، مثل: الشورت ليست، وبانتظار قرار المدير، والمقابلات، والموظفين الجدد، والتقييمات المستحقة. وحطيتها كأزرار وصور في صفحات الأقسام.",
+     "en": "I built a View for each step, such as the shortlist, awaiting the manager, interviews, new hires and evaluations due, and placed them as buttons and images on the section pages."
+    },
+    {
+     "ar": "أضفت أعمدة تنحسب لحالها: نهاية فترة التجربة، وموعد التقييم قبلها بـ٣٠ يوم.",
+     "en": "I added calculated columns: the probation end date, and the evaluation date 30 days before it."
+    },
+    {
+     "ar": "سويت لوحة مراحل (Kanban) للموظفين الجدد، ولونت الحالات، وأضفت أزرار تفتح مسودة إيميل في Outlook.",
+     "en": "I set up a Kanban board for new hires, colour-coded the statuses, and added buttons that open an email draft in Outlook."
+    },
+    {
+     "ar": "فتحت صفحة حجز في Microsoft Bookings للمقابلات، وأضفت المدير والموارد البشرية كأعضاء فيها، وحطيت رابطها في قسم التوظيف.",
+     "en": "I opened a Microsoft Bookings page for interviews, added the hiring manager and HR as staff, and linked it from the recruitment section."
+    },
+    {
+     "ar": "نقلت البيانات من ملفات Excel، وجربت الرحلة كاملة على سجل تجريبي قبل ما أستخدمه مع مرشحين وموظفين حقيقيين.",
+     "en": "I moved the data over from the Excel files and tested the full journey on a sample record before using it with real candidates and employees."
+    }
+   ],
+   "future": [
+    {
+     "n": "Power Automate",
+     "ar": "لما ينضاف موظف جديد، تنشأ مهام التهيئة كلها لحالها، ويوصل ملخص صباحي بالمستحقات: مقابلات، وتقييمات، ومهام متأخرة.",
+     "en": "When a new hire is added, all onboarding tasks are created automatically, and a morning summary lists what is due: interviews, evaluations and overdue tasks."
+    },
+    {
+     "n": "Microsoft Forms",
+     "ar": "نموذج طلب احتياج للمدراء، ونموذج تقييم مقابلة، يعبّون القوائم مباشرة بدل الإدخال اليدوي.",
+     "en": "A hiring request form for managers and an interview evaluation form that fill the lists directly instead of manual entry."
+    },
+    {
+     "n": "Power BI",
+     "ar": "لوحة مؤشرات للإدارة: مدة التوظيف، ونسبة التقييمات اللي تمت في وقتها، وعدد الموظفين في كل مرحلة.",
+     "en": "A dashboard for management: time to hire, the share of evaluations completed on time, and how many people are at each stage."
+    },
+    {
+     "n": "Teams Approvals",
+     "ar": "موافقات العروض الوظيفية تصير طلب موافقة داخل Teams بدل الإيميلات.",
+     "en": "Job offer approvals become an approval request inside Teams instead of email threads."
+    }
+   ],
+   "note": {
+    "ar": "لو تبي تسوي مثله: تحتاج حساب Microsoft 365 فيه SharePoint وBookings (موجودة في أغلب باقات الشركات)، وموافقة قسم التقنية. وابدأ صغير: قائمة وحدة للمرشحين، وبعدين كبّر خطوة خطوة.",
+    "en": "If you want to build one: you need a Microsoft 365 account with SharePoint and Bookings (included in most business plans) and approval from IT. Start small with a single candidates list, then grow it step by step."
+   }
+  }
  },
  {
   "n": {
@@ -828,6 +934,13 @@ function bindShare(){$$('.share').forEach(box=>{$$('button',box).forEach(b=>b.ad
  const ok=()=>{em.textContent=l==='ar'?'انسخ الرابط العربي':'English link copied';em.textContent=A()?(l==='ar'?'نسخت الرابط العربي':'نسخت الرابط الإنجليزي'):(l==='ar'?'Arabic link copied':'English link copied');clearTimeout(em._t);em._t=setTimeout(()=>em.textContent='',2600)};
  try{if(navigator.share&&matchMedia('(hover:none)').matches){await navigator.share({title:document.title,url});return}}catch(e){return}
  try{await navigator.clipboard.writeText(url);ok()}catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(_){}t.remove()}}))})}
+function pmore(p){const a=A(),m=p.more,card=t=>`<div class="pm-t"><b dir="ltr">${t.n}</b><p>${L(t)}</p></div>`;
+ return `<div class="pm">
+  <div class="pm-sec rv"><span class="k">${a?'متى بدأ':'When it started'}</span><p class="pm-when">${L(m.when)}</p></div>
+  <div class="pm-sec rv"><span class="k">${a?'البرامج اللي استخدمتها':'The tools I used'}</span><div class="pm-tools">${m.tools.map(card).join('')}</div></div>
+  <div class="pm-sec rv"><span class="k">${a?'الخطوات، لو تبي تسوي مثله':'The steps, if you want to build one'}</span><ol class="pm-steps">${m.steps.map((s,i)=>`<li><span>${num(i+1)}</span><p>${L(s)}</p></li>`).join('')}</ol></div>
+  <div class="pm-sec rv"><span class="k">${a?'كيف يتطور مستقبلًا':'How it can grow'}</span><div class="pm-tools">${m.future.map(card).join('')}</div></div>
+  ${m.note?`<p class="pm-note rv">${L(m.note)}</p>`:''}</div>`}
 function proj(){const a=A(),i=PROJECTS.findIndex(p=>p.slug===SLUG),p=PROJECTS[i];if(!p)return '';
  const lab=[{ar:'وش المشكلة',en:'The problem'},{ar:'كيف سويته',en:'How I built it'},p.l3||{ar:'وين وصل',en:'Where it stands'}];
  const prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length],next=PROJECTS[(i+1)%PROJECTS.length];
@@ -836,6 +949,7 @@ function proj(){const a=A(),i=PROJECTS.findIndex(p=>p.slug===SLUG),p=PROJECTS[i]
   <div class="mt-btns">${p.url?`<a class="btn gold" href="${p.url}" target="_blank" rel="noopener">${p.urlLbl?L(p.urlLbl):(a?'جرّب المشروع':'Try it live')} ${I.ext}</a>`:''}${p.pdf?`<a class="btn ${p.url?'':'gold'}" href="${p.pdf}" download>${I.down} ${a?'حمّل ملف المشروع (PDF)':'Download project PDF'}</a>`:''}</div>${shareBox(p.page)}</div>
   <figure class="pj-cover rv"><img src="/img/${p.img[0]}.webp" alt="${L(p.n)}"></figure></div></section>
  <section class="page"><div class="wrap"><div class="pj-ss">${p.s.map((x,j)=>`<div class="pj-s rv"><span class="pj-n">${num(j+1)}</span><span class="k">${L(lab[j])}</span><p>${L(x)}</p></div>`).join('')}</div>
+  ${p.more?pmore(p):''}
   ${p.img.length>1?`<div class="pj-gal rv">${p.img.slice(1).map(m=>`<img src="/img/${m}.webp" alt="${L(p.n)}" loading="lazy">`).join('')}</div>`:''}
   <div class="pj-nav rv">${nb(prev,a?'المشروع السابق':'Previous project')}${nb(next,a?'المشروع التالي':'Next project')}</div>
   <p style="text-align:center;margin-top:22px"><a class="btn" href="/home/projects/">${a?'كل المشاريع':'All projects'}</a></p></div></section>`}
