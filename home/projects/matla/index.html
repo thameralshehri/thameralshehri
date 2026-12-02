@@ -257,7 +257,7 @@ html[lang=ar] .flow::before{background:linear-gradient(-90deg,var(--emerald-l),v
 .pj-n{position:absolute;inset-inline-end:16px;top:4px;font-size:4.2rem;font-weight:900;line-height:1.2;color:transparent;-webkit-text-stroke:1.2px rgba(148,105,42,.3)}
 .pj-s p{margin:.4rem 0 0;font-size:1.08rem;line-height:1.85}
 .pj-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
-.pj-gal img{width:100%;border-radius:16px;aspect-ratio:16/10;object-fit:cover;background:#0A1322;box-shadow:0 20px 40px -26px rgba(15,27,45,.6)}
+.pj-gal img{width:100%;border-radius:16px;aspect-ratio:16/10;object-fit:contain;background:#0A1322;box-shadow:0 20px 40px -26px rgba(15,27,45,.6)}
 .pj-gal img:only-child,.pj-gal img:last-child:nth-child(odd){grid-column:1/-1}
 .pj-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(36px,6vh,56px)}
 .pj-nb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:18px;border:1px solid var(--line);background:var(--paper);text-decoration:none;transition:border-color .2s,transform .2s}
@@ -316,16 +316,12 @@ const PROJECTS=[
   "slug": "hr-hub",
   "page": "/home/projects/hr-hub/",
   "st": "live",
-  "url": "/files/hr-hub/HR_Hub_Overview.pdf",
-  "urlLbl": {
-   "ar": "اقرأ الملف (PDF)",
-   "en": "Read the overview (PDF)"
-  },
   "cat": {
    "ar": "مساحة عمل للتوظيف والتهيئة وفترة التجربة · Microsoft 365",
    "en": "Hiring, onboarding and probation workspace · Microsoft 365"
   },
   "img": [
+   "cover-hr-hub",
    "hrhub-1",
    "hrhub-2"
   ],
@@ -347,7 +343,8 @@ const PROJECTS=[
     "en": "Live inside the company. Zero additional cost, 100% of the data inside the company's Microsoft 365, 6 of 6 candidates booked their own interview, and the hiring manager praised the experience."
    }
   ],
-  "date": "2026-12-02"
+  "date": "2026-12-02",
+  "pdf": "/files/hr-hub/HR_Hub_Overview.pdf"
  },
  {
   "n": {
@@ -362,6 +359,7 @@ const PROJECTS=[
    "en": "A Saudi index for the new-hire experience"
   },
   "img": [
+   "cover-matla",
    "matla-1",
    "matla-2",
    "matla-3",
@@ -385,7 +383,8 @@ const PROJECTS=[
     "en": "An early draft now in validation. Submitted to the Ministry of Human Resources, and GOSI accepted my proposal into its development records."
    }
   ],
-  "date": "2026-11-17"
+  "date": "2026-11-17",
+  "pdf": "/files/projects/matla.pdf"
  },
  {
   "n": {
@@ -401,6 +400,7 @@ const PROJECTS=[
    "en": "Pre-boarding web experience"
   },
   "img": [
+   "cover-before-your-first-day",
    "byfd1",
    "byfd2",
    "byfd3"
@@ -423,7 +423,8 @@ const PROJECTS=[
     "en": "A working model that shows how pre-joining communication can be improved."
    }
   ],
-  "date": "2026-10-21"
+  "date": "2026-10-21",
+  "pdf": "/files/projects/before-your-first-day.pdf"
  },
  {
   "n": {
@@ -438,6 +439,7 @@ const PROJECTS=[
    "en": "Voice AI · Retell AI"
   },
   "img": [
+   "cover-reem",
    "reem"
   ],
   "d": {
@@ -458,7 +460,8 @@ const PROJECTS=[
     "en": "A working voice prototype, not a company-wide system."
    }
   ],
-  "date": "2026-10-10"
+  "date": "2026-10-10",
+  "pdf": "/files/projects/reem.pdf"
  },
  {
   "n": {
@@ -473,6 +476,7 @@ const PROJECTS=[
    "en": "Power Automate automation · SADSCO"
   },
   "img": [
+   "cover-birthday-greetings",
    "bday1",
    "bday2",
    "bday3"
@@ -495,7 +499,8 @@ const PROJECTS=[
     "en": "Activated and running at SADSCO, with greetings reaching employees on their day without any manual work."
    }
   ],
-  "date": "2026-10-02"
+  "date": "2026-10-02",
+  "pdf": "/files/projects/birthday-greetings.pdf"
  },
  {
   "n": {
@@ -515,6 +520,7 @@ const PROJECTS=[
    "en": "Career assistant · Telegram · ChatGPT"
   },
   "img": [
+   "cover-masar",
    "masar"
   ],
   "d": {
@@ -539,7 +545,8 @@ const PROJECTS=[
    "ar": "وش يقدّم",
    "en": "What it does"
   },
-  "date": "2026-09-14"
+  "date": "2026-09-14",
+  "pdf": "/files/projects/masar.pdf"
  },
  {
   "n": {
@@ -554,6 +561,7 @@ const PROJECTS=[
    "en": "Job-ad verification"
   },
   "img": [
+   "cover-bayyinah",
    "bayyinah"
   ],
   "d": {
@@ -574,7 +582,8 @@ const PROJECTS=[
     "en": "A first version you can try. No confirmed results to publish yet."
    }
   ],
-  "date": "2026-09-10"
+  "date": "2026-09-10",
+  "pdf": "/files/projects/bayyinah.pdf"
  },
  {
   "n": {
@@ -590,6 +599,7 @@ const PROJECTS=[
    "en": "Saudi HR platform"
   },
   "img": [
+   "cover-majd",
    "majd1",
    "majd2",
    "majd4",
@@ -613,7 +623,8 @@ const PROJECTS=[
     "en": "Live and ready to use today."
    }
   ],
-  "date": "2026-08-04"
+  "date": "2026-08-04",
+  "pdf": "/files/projects/majd.pdf"
  },
  {
   "n": {
@@ -628,6 +639,7 @@ const PROJECTS=[
    "en": "AI HR assistant"
   },
   "img": [
+   "cover-sanad",
    "sanad"
   ],
   "d": {
@@ -648,7 +660,8 @@ const PROJECTS=[
     "en": "Smart self-service with accurate, consistent answers in two languages. Its operational impact has not been measured yet."
    }
   ],
-  "date": "2026-07-27"
+  "date": "2026-07-27",
+  "pdf": "/files/projects/sanad.pdf"
  },
  {
   "n": {
@@ -663,6 +676,7 @@ const PROJECTS=[
    "en": "HR compliance · Andalusia Hospital"
   },
   "img": [
+   "cover-cbahi",
    "cbahi"
   ],
   "d": {
@@ -686,7 +700,8 @@ const PROJECTS=[
   "dateLbl": {
    "ar": "٢٠٢٤ – ٢٠٢٥",
    "en": "2024 – 2025"
-  }
+  },
+  "pdf": "/files/projects/cbahi.pdf"
  }
 ];
 const T={name:{ar:'ثامر الشهري',en:'Thamer Alshehri'},role:{ar:'أخصائي موارد بشرية',en:'Human Resources Specialist'},home:{ar:'الرئيسية',en:'Home'},close:{ar:'إغلاق',en:'Close'}};
@@ -757,7 +772,7 @@ function matla(){const a=A(),F='/files/matla/';
  :[['Nov 2026','Initiative file (v0.2), brand, video and a first version of the platform.'],['Nov 2026','Submitted to the Ministry of Human Resources and Social Development.'],['Nov 2026','GOSI accepted my proposal into its development records, and their support helped the project grow.',1],['Dec 2026 – Jan 2027','Testing six critical assumptions, then deciding: continue, adjust or stop.'],['Dec 2026 – Mar 2028','Scientific validation of the method in five phases; no public index before it passes.']];
  const goals=[[300,a?'أخصائي يشخّصون شركاتهم':'HR specialists assessing their companies'],[1000,a?'رد من موظفين جدد':'responses from new hires'],[8,a?'قطاعات بمقارنة سعودية':'sectors with Saudi benchmarks'],[1,a?'تقرير «حالة التهيئة ٢٠٢٧»':'"State of Onboarding 2027" report']];
  const files=[[F+'Matla_Initiative_File_v0.2.pdf',a?'ملف المبادرة':'Initiative file',a?'الصورة كاملة: الفكرة، والقيمة، والتحليل، والحوكمة، والتنفيذ. ٥٠ صفحة.':'The full picture: idea, value, analysis, governance and delivery. 50 pages.','PDF · 3.4 MB'],
-  [F+'Matla_Sample_Report.pdf',a?'نموذج التقرير':'Sample report',a?'وش يوصل الشركة بعد ما تجاوب، على شركة خيالية. ٦ صفحات.':'What a company receives after answering, for a fictional company. 6 pages.','PDF · 0.2 MB']];
+  [F+'Matla_Sample_Report.pdf',a?'نموذج التقرير':'Sample report',a?'وش يوصل الشركة بعد ما تجاوب، على شركة خيالية. ٦ صفحات.':'What a company receives after answering, for a fictional company. 6 pages.','PDF · 0.2 MB'],['/files/projects/matla.pdf',a?'ملخص المشروع':'Project summary',a?'المشروع باختصار، صفحة بالعربي وصفحة بالإنجليزي.':'The project in brief, one page in Arabic and one in English.','PDF']];
  const box=(t,b)=>`<div class="mx-c rv"><b>${t}</b><p>${b}</p></div>`;
  return `<section class="mt-hero"><div class="wrap mt-hg">
   <div class="rv"><img class="mt-logo" src="/img/matla-logo.svg" alt="${a?'شعار مطلع':'Matla logo'}"><span class="meta"><span class="st init">${L(STATUS.init)}</span><span class="pd">${pdate(PROJECTS[0])}</span></span>
@@ -818,7 +833,7 @@ function proj(){const a=A(),i=PROJECTS.findIndex(p=>p.slug===SLUG),p=PROJECTS[i]
  const prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length],next=PROJECTS[(i+1)%PROJECTS.length];
  const nb=(q,t)=>`<a class="pj-nb" href="${q.page}"><img src="/img/${q.img[0]}.webp" alt="" loading="lazy"><span><small>${t}</small><b>${L(q.n)}</b><em>${L(q.cat)}</em></span></a>`;
  return `<section class="pj-hero"><div class="wrap pj-hg"><div class="rv"><span class="meta"><span class="st ${p.st}">${L(STATUS[p.st])}</span>${pdate(p)?`<span class="pd">${pdate(p)}</span>`:''}</span><h1>${L(p.n)}</h1><div class="pj-cat">${L(p.cat)}</div><p class="mt-one">${L(p.d)}</p>
-  <div class="mt-btns">${p.url?`<a class="btn gold" href="${p.url}" target="_blank" rel="noopener">${p.urlLbl?L(p.urlLbl):(a?'جرّب المشروع':'Try it live')} ${I.ext}</a>`:''}</div>${shareBox(p.page)}</div>
+  <div class="mt-btns">${p.url?`<a class="btn gold" href="${p.url}" target="_blank" rel="noopener">${p.urlLbl?L(p.urlLbl):(a?'جرّب المشروع':'Try it live')} ${I.ext}</a>`:''}${p.pdf?`<a class="btn ${p.url?'':'gold'}" href="${p.pdf}" download>${I.down} ${a?'حمّل ملف المشروع (PDF)':'Download project PDF'}</a>`:''}</div>${shareBox(p.page)}</div>
   <figure class="pj-cover rv"><img src="/img/${p.img[0]}.webp" alt="${L(p.n)}"></figure></div></section>
  <section class="page"><div class="wrap"><div class="pj-ss">${p.s.map((x,j)=>`<div class="pj-s rv"><span class="pj-n">${num(j+1)}</span><span class="k">${L(lab[j])}</span><p>${L(x)}</p></div>`).join('')}</div>
   ${p.img.length>1?`<div class="pj-gal rv">${p.img.slice(1).map(m=>`<img src="/img/${m}.webp" alt="${L(p.n)}" loading="lazy">`).join('')}</div>`:''}
