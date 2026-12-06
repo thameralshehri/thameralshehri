@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HR Analytics Dashboard in Power BI · Thamer Alshehri</title>
 <meta name="description" content="Hire-to-Confirm HR analytics dashboard built in Power BI: recruitment funnel, onboarding, probation and workforce. Fictional company, synthetic data.">
 <meta property="og:title" content="HR Analytics Dashboard in Power BI · Thamer Alshehri"><meta property="og:description" content="Recruitment, onboarding, probation and workforce in one Power BI dashboard. Fictional data."><meta property="og:image" content="https://thameralshehri.sa/dashboard/overview.webp"><meta property="og:type" content="website">
@@ -12,7 +12,7 @@ header{background:var(--navy);color:#fff;padding:56px 20px 64px;text-align:cente
 .k{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px}
 h1{font-size:clamp(28px,5vw,48px);line-height:1.15;margin:14px auto 12px;max-width:900px}
 header p{color:var(--mist);max-width:720px;margin:0 auto;font-size:18px}
-.ar{direction:rtl;font-size:17px;margin-top:8px!important}
+.en{direction:ltr;font-size:15px;margin-top:10px!important;opacity:.8}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.stp{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:18px}.stp b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);margin-bottom:8px}.stp h3{font-size:18px;color:var(--navy);margin-bottom:4px}.stp p{color:#5B6576;font-size:15px}
 .wrap{max-width:1180px;margin:-36px auto 0;padding:0 20px 60px}
 video{width:100%;border-radius:16px;box-shadow:0 18px 50px rgba(15,29,58,.25);display:block;background:#000}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
@@ -26,21 +26,23 @@ figure{background:#fff;border:1px solid #E3E7EE;border-radius:14px;overflow:hidd
 .note{background:#fff;border-right:4px solid var(--gold);border-radius:10px;padding:14px 18px;margin-top:30px;color:#5B6576;font-size:14px}
 footer{text-align:center;color:#8A93A3;font-size:14px;padding:30px}footer a{color:var(--navy)}
 </style></head><body>
-<header><div class="k">POWER BI · HR ANALYTICS</div><h1>Hire-to-Confirm: an HR dashboard that turns numbers into decisions</h1>
-<p>Recruitment, onboarding, probation and workforce in one place, for a fictional mid-size medical distributor.</p>
-<p class="ar">لوحة متابعة من الاحتياج الوظيفي لين تثبيت الموظف، لشركة وهمية وبيانات تجريبية.</p></header>
+<header><div class="k">POWER BI · HR ANALYTICS</div><h1>لوحة تحوّل أرقام الموارد البشرية إلى قرارات</h1>
+<p>من الاحتياج الوظيفي لين تثبيت الموظف بعد فترة التجربة: التوظيف، والتهيئة، والتجربة، والقوى العاملة في مكان واحد.</p>
+<p class="en">Hire-to-Confirm HR dashboard in Power BI · fictional company, synthetic data</p></header>
 <div class="wrap">
 <video controls playsinline preload="metadata" poster="poster.jpg"><source src="walkthrough.mp4" type="video/mp4"></video>
-<div class="btns"><a class="btn g" href="how-i-built-it.pdf" download>How I built it (PDF · Arabic)</a><a class="btn" href="thuraya-hr-dataset.xlsx" download>Download the dataset (Excel)</a><a class="btn" href="walkthrough.mp4" download>Download the video</a></div>
-<div class="stats"><div class="s"><b>4</b><span>report pages</span></div><div class="s"><b>72</b><span>KPIs with targets</span></div><div class="s"><b>17</b><span>connected tables</span></div><div class="s"><b>5,486</b><span>candidates tracked</span></div><div class="s"><b>18</b><span>months of data</span></div></div>
-<h2>The four pages</h2>
+<div class="btns"><a class="btn g" href="thuraya-hr-dashboard.pbix" download>حمّل اللوحة وتصفحها (Power BI)</a><a class="btn" href="how-i-built-it.pdf" download>كيف بنيتها؟ دليل خطوة بخطوة (PDF)</a><a class="btn" href="thuraya-hr-dataset.xlsx" download>البيانات (Excel)</a></div>
+<div class="stats"><div class="s"><b>4</b><span>صفحات</span></div><div class="s"><b>72</b><span>مؤشر لكل واحد هدف</span></div><div class="s"><b>17</b><span>جدول مترابط</span></div><div class="s"><b>5,486</b><span>مرشح</span></div><div class="s"><b>18</b><span>شهر من البيانات</span></div></div>
+<h2>جرّبها بنفسك مجاناً</h2>
+<div class="steps"><div class="stp"><b>1</b><h3>نزّل البرنامج</h3><p>Power BI Desktop مجاني على ويندوز من Microsoft Store.</p></div><div class="stp"><b>2</b><h3>حمّل ملف اللوحة</h3><p>من زر "حمّل اللوحة" فوق، وافتحه بالبرنامج.</p></div><div class="stp"><b>3</b><h3>تصفّح وفلتر</h3><p>بدّل بين الصفحات الأربع، وغيّر الفرع والقسم والفترة، وشوف الأرقام والجمل تتغير.</p></div></div>
+<h2>الصفحات الأربع</h2>
 <div class="gal">
-<figure><img src="overview.webp" alt="Overview page" loading="lazy"><figcaption><b>Overview.</b> Six headline KPIs and plain-language insights written from the data.</figcaption></figure>
-<figure><img src="recruitment.webp" alt="Recruitment page" loading="lazy"><figcaption><b>Recruitment.</b> Funnel, days lost per stage, and which sources pass probation.</figcaption></figure>
-<figure><img src="probation.webp" alt="Onboarding and probation page" loading="lazy"><figcaption><b>Onboarding &amp; probation.</b> Watchlist of evaluations due and onboarding tasks on time.</figcaption></figure>
-<figure><img src="workforce.webp" alt="Workforce page" loading="lazy"><figcaption><b>Workforce.</b> Headcount vs plan, Saudization vs target, exits and engagement.</figcaption></figure>
+<figure><img src="overview.webp" alt="Overview page" loading="lazy"><figcaption><b>نظرة عامة.</b> 6 أرقام رئيسية وجمل قرار تنكتب تلقائياً من البيانات.</figcaption></figure>
+<figure><img src="recruitment.webp" alt="Recruitment page" loading="lazy"><figcaption><b>التوظيف.</b> مسار المرشحين، والأيام الضائعة في كل مرحلة، وأفضل مصادر التوظيف.</figcaption></figure>
+<figure><img src="probation.webp" alt="Onboarding and probation page" loading="lazy"><figcaption><b>التهيئة والتجربة.</b> مين تقييمه قريب ومين متأخر، ونسبة إنجاز مهام التهيئة.</figcaption></figure>
+<figure><img src="workforce.webp" alt="Workforce page" loading="lazy"><figcaption><b>القوى العاملة.</b> العدد مقابل الخطة، والسعودة مقابل الهدف، وأسباب الاستقالة.</figcaption></figure>
 </div>
-<div class="note">All company names, people and numbers are fictional and generated for this portfolio piece. No real employee or candidate data is used.</div>
+<div class="note">كل الأسماء والأرقام وهمية وتم توليدها لعرض المشروع، ولا تحتوي أي بيانات حقيقية لموظفين أو مرشحين. All data is fictional.</div>
 </div>
-<footer>Built by <a href="/">Thamer Alshehri</a> · HR Specialist</footer>
+<footer>إعداد <a href="/">ثامر الشهري</a> · أخصائي موارد بشرية</footer>
 </body></html>
