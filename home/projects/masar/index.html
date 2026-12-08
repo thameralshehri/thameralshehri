@@ -256,6 +256,7 @@ html[lang=ar] .flow::before{background:linear-gradient(-90deg,var(--emerald-l),v
 .pj-s{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px;overflow:hidden}
 .pj-n{position:absolute;inset-inline-end:16px;top:4px;font-size:4.2rem;font-weight:900;line-height:1.2;color:transparent;-webkit-text-stroke:1.2px rgba(148,105,42,.3)}
 .pj-s p{margin:.4rem 0 0;font-size:1.08rem;line-height:1.85}
+.pj-vid{margin:clamp(30px,5vh,46px) 0 0}.pj-vid video{width:100%;aspect-ratio:16/9;border-radius:20px;background:#0A1322;display:block;box-shadow:0 0 0 1px rgba(212,168,90,.3),0 40px 70px -30px rgba(0,0,0,.7)}.pj-vid figcaption{text-align:center;color:var(--mist);font-size:.9rem;margin-top:10px}
 .pj-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
 .pj-gal img{width:100%;border-radius:16px;aspect-ratio:16/10;object-fit:contain;background:#0A1322;box-shadow:0 20px 40px -26px rgba(15,27,45,.6)}
 .pj-gal img:only-child,.pj-gal img:last-child:nth-child(odd){grid-column:1/-1}
@@ -464,7 +465,7 @@ const PROJECTS=[
    "ar": "لوحة متابعة التوظيف والتهيئة",
    "en": "HR Analytics Dashboard (Power BI)"
   },
-  "slug": "hr-dashboard",
+  "slug": "hr-dashboard", "page": "/home/projects/hr-dashboard/", "video": {"src": "/dashboard/walkthrough.mp4", "poster": "/dashboard/poster.jpg", "cap": {"ar": "جولة في اللوحة · 40 ثانية", "en": "Dashboard walkthrough · 40 seconds"}},
   "st": "live",
   "cat": {
    "ar": "تحليلات الموارد البشرية · Power BI",
@@ -496,11 +497,7 @@ const PROJECTS=[
   ],
   "date": "2026-12-06",
   "pdf": "/dashboard/how-i-built-it.pdf",
-  "url": "/dashboard/",
-  "urlLbl": {
-   "ar": "شاهد اللوحة وحمّلها",
-   "en": "View & download the dashboard"
-  }
+  "url": "/dashboard/thuraya-hr-dashboard.pbix", "urlLbl": {"ar": "حمّل اللوحة مجانًا (Power BI)", "en": "Download the dashboard free (Power BI)"}, "more": {"when": {"ar": "بنيتها في ٦ ديسمبر ٢٠٢٦ على بيانات شركة وهمية متوسطة الحجم، عشان أوري كيف لوحة وحدة تختصر قرارات التوظيف والتهيئة وفترة التجربة. وكل البيانات وهمية بالكامل.", "en": "I built it on 6 December 2026 on data for a fictional mid-size company, to show how one dashboard can sum up hiring, onboarding and probation decisions. All data is fully fictional."}, "tools": [{"n": "Excel", "ar": "مصدر البيانات. 17 جدول مرتب: الطلبات، والمرشحين، والعروض، والتعيينات، ومهام التهيئة، والتدريب، والقوى العاملة، والتكاليف، والأهداف.", "en": "The data source. 17 tidy tables: requests, candidates, offers, hires, onboarding tasks, training, workforce, costs and targets."}, {"n": "Power BI Desktop", "ar": "قلب المشروع. ربطت الجداول ببعض، وبنيت 72 مؤشر لكل واحد هدف، و4 صفحات تتحدث كلها مع الفلاتر.", "en": "The core of the project. I linked the tables, built 72 KPIs each with a target, and four pages that all update with the filters."}, {"n": "Power BI Theme", "ar": "تصميم مخصص بألوان كحلي وذهبي وبطاقات مرتبة، عشان اللوحة تنقرا في ثواني.", "en": "A custom navy and gold design with clean cards, so the dashboard reads in seconds."}, {"n": "Power BI Service", "ar": "للتحديث اليومي التلقائي لما ترتبط اللوحة ببيانات حقيقية في SharePoint، بدون أي إدخال يدوي.", "en": "For automatic daily refresh once the dashboard is linked to real data in SharePoint, with no manual entry."}], "steps": [{"ar": "حددت الأسئلة اللي يحتاج المدير جوابها كل أسبوع: كم ياخذ التوظيف؟ وين يتأخر؟ مين يجتاز التجربة؟ وكم باقي على هدف السعودة؟", "en": "I listed the questions a manager needs answered every week: how long hiring takes, where it slows down, who passes probation, and how far we are from the Saudization target."}, {"ar": "صممت بيانات شركة وهمية متوسطة الحجم في Excel، وحطيت فيها قصص تبان في الأرقام، مثل أثر قاعدة الـ48 ساعة لقرار المدير.", "en": "I designed data for a fictional mid-size company in Excel, with stories built into the numbers, such as the effect of a 48-hour rule for manager decisions."}, {"ar": "رتبت البيانات في 17 جدول، كل جدول موضوع واحد، وكل صف له رقم واضح يربطه بالباقي.", "en": "I organised the data into 17 tables, one topic each, with a clear ID on every row that links it to the rest."}, {"ar": "حمّلت الجداول في Power BI وربطتها ببعض، وأضفت جدول تواريخ عشان كل شي ينقرا حسب الشهر والربع.", "en": "I loaded the tables into Power BI, linked them, and added a date table so everything reads by month and quarter."}, {"ar": "بنيت 72 مؤشر، لكل واحد هدف، مثل مدة التوظيف ونسبة قبول العروض ونسبة اجتياز التجربة والسعودة.", "en": "I built 72 KPIs, each with a target, such as time to hire, offer acceptance, probation pass rate and Saudization."}, {"ar": "أضفت جمل قرار تنكتب لحالها من الأرقام، عشان المدير يقرا الخلاصة مباشرة بدل ما يحللها بنفسه.", "en": "I added decision sentences that write themselves from the numbers, so the manager reads the conclusion instead of working it out."}, {"ar": "صممت 4 صفحات: نظرة عامة، والتوظيف، والتهيئة وفترة التجربة، والقوى العاملة، وكلها تتحدث مع فلاتر الإدارة والمدينة والمصدر.", "en": "I designed four pages: overview, recruitment, onboarding and probation, and workforce, all updating with the department, city and source filters."}, {"ar": "سجلت فيديو قصير للتصفح، وكتبت دليل خطوة بخطوة لأي شخص يبي يسوي مثلها، ونزلت الملف مجانًا.", "en": "I recorded a short walkthrough video, wrote a step-by-step guide for anyone who wants to build one, and shared the file for free."}], "future": [{"n": "SharePoint", "ar": "ربط اللوحة بقوائم HR Hub مباشرة بدل ملف Excel، عشان الأرقام تكون حقيقية ومحدثة.", "en": "Connect the dashboard to the HR Hub lists directly instead of Excel, so the numbers are real and current."}, {"n": "Scheduled refresh", "ar": "تحديث تلقائي كل صباح قبل بداية الدوام.", "en": "Automatic refresh every morning before the working day starts."}, {"n": "Mobile layout", "ar": "نسخة للجوال يتابع فيها المدير أهم 6 مؤشرات.", "en": "A phone layout where a manager follows the six key KPIs."}], "note": {"ar": "لو تبي تسوي مثلها: حمّل Power BI Desktop المجاني، وابدأ بجدول واحد ومؤشر واحد تحتاجه فعلًا، وبعدين كبّر خطوة خطوة. والدليل الكامل موجود في ملف PDF.", "en": "If you want to build one: download the free Power BI Desktop, start with one table and one KPI you actually need, then grow it step by step. The full guide is in the PDF."}}
  },
  {
   "n": {
@@ -999,7 +996,7 @@ function proj(){const a=A(),i=PROJECTS.findIndex(p=>p.slug===SLUG),p=PROJECTS[i]
   <div class="mt-btns">${p.url?`<a class="btn gold" href="${p.url}" target="_blank" rel="noopener">${p.urlLbl?L(p.urlLbl):(a?'جرّب المشروع':'Try it live')} ${I.ext}</a>`:''}${p.pdf?`<a class="btn ${p.url?'':'gold'}" href="${p.pdf}" download>${I.down} ${a?'حمّل ملف المشروع (PDF)':'Download project PDF'}</a>`:''}</div>${shareBox(p.page)}</div>
   <figure class="pj-cover rv"><img src="/img/${p.img[0]}.webp" alt="${L(p.n)}"></figure></div></section>
  <section class="page"><div class="wrap"><div class="pj-ss">${p.s.map((x,j)=>`<div class="pj-s rv"><span class="pj-n">${num(j+1)}</span><span class="k">${L(lab[j])}</span><p>${L(x)}</p></div>`).join('')}</div>
-  ${p.more?pmore(p):''}
+  ${p.video?`<figure class="pj-vid rv"><video controls playsinline preload="metadata" poster="${p.video.poster}"><source src="${p.video.src}" type="video/mp4"></video><figcaption>${L(p.video.cap)}</figcaption></figure>`:''}   ${p.more?pmore(p):''}
   ${p.img.length>1?`<div class="pj-gal rv">${p.img.slice(1).map(m=>`<img src="/img/${m}.webp" alt="${L(p.n)}" loading="lazy">`).join('')}</div>`:''}
   <div class="pj-nav rv">${nb(prev,a?'المشروع السابق':'Previous project')}${nb(next,a?'المشروع التالي':'Next project')}</div>
   <p style="text-align:center;margin-top:22px"><a class="btn" href="/home/projects/">${a?'كل المشاريع':'All projects'}</a></p></div></section>`}
