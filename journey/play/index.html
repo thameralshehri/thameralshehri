@@ -4687,7 +4687,7 @@ function dashboard(){
 }
 const roam={
  active:false,keys:new Set(),x:0,z:0,yaw:0,angle:0,phase:0,pace:0,jx:0,jy:0,auto:false,pitch:.21,
- reset(){this.a=.59;this.r=6.7;this.phase=0;this.pace=0;this.pitch=.21;this.clear();this.place();this.yaw=this.a+pi/2;this.face=pi-this.yaw;this.target=0},
+ reset(){this.a=-.45;this.r=6.7;this.phase=0;this.pace=0;this.pitch=.21;this.clear();this.place();this.yaw=this.a+pi/2;this.face=pi-this.yaw;this.target=0},
  clear(){this.keys.clear();this.jx=this.jy=0;this.look=null;$('nub').style.transform='none'},
  place(){[this.x,this.z]=loc(this.a,this.r)},
  vector(){let [x,z]=loc(this.target,7.36);return [x-this.x,z-this.z]},
