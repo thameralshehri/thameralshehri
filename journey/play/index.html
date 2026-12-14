@@ -159,7 +159,8 @@ body.mobile #shade{background:#09182477;backdrop-filter:blur(4px)}
 .workpage .tabs button{padding:6px;flex:1}
 .workpage .do:disabled{opacity:.4}
 @media(max-height:605px){#push,#speech{top:calc(var(--top) + 60px)}#paper.mobileUI{border-radius:27px}#impact{bottom:8px}#go{max-width:40%}}
-</style></head><body>
+</style><style id="site-fixes">#result:not([hidden]){background:rgba(6,9,15,.97)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.7)}body:has(#result:not([hidden])) #ending{opacity:0;pointer-events:none}</style>
+</head><body>
 <canvas id="sky"></canvas><canvas id="stage"></canvas><canvas id="fx"></canvas><div id="shade"></div><div id="beam"></div>
 <div id="surface"><div id="targets"></div></div>
 <nav><button id="skip"></button><button id="sound"></button><button id="pause"></button></nav>
@@ -4043,7 +4044,7 @@ const COPY={
  behind:'وش سوا ثامر؟',employee:'عين الموظف',hr:'خلف الكواليس مع ثامر',worker:'بعيون الموظف',finish:'شوف حصيلتك',
  scenes:[
  ['لقيت إعلان واضح وعرفت وش يتوقعون مني','أبدأ مع المدير بتحديد المهارات اللي يحتاجها الفريق وأحولها لإعلان واضح','من تحديد الاحتياج إلى نهاية التجربة'],
- ['اخترت وقت المقابلة اللي يناسبني من جوالي','خليت المرشح يحجز بنفسه وجمعت التقييمات عشان يوصل التقرير للمدير بنفس اليوم','٦ من ٦ حجزوا بأنفسهم'],
+ ['اخترت وقت المقابلة اللي يناسبني من جوالي','خليت المرشح يحجز بنفسه وجمعت التقييمات عشان يوصل التقرير للمدير بنفس اليوم','+١٠ حجزوا بأنفسهم'],
  ['راجعت العرض ولقيت تفاصيله مطابقة للعقد','أطابق بيانات العرض مع العقد قبل المباشرة وأرجع أي بند مختلف للتصحيح','ومن شغلي بالتدقيق راجعت أكثر من ٢٠٠٠ ملف قبل زيارة سباهي'],
  ['قبل أداوم كان مديري عارف موعد وصولي','جمعت خطوات التوظيف والتهيئة في مساحة عمل وحدة على مايكروسوفت ٣٦٥','بدون تكلفة إضافية'],
  ['دخلت المكتب ولقيت جهازي جاهز والفريق يعرف اسمي','أنسق مع المدير والفريق قبل المباشرة عشان يبدأ الموظف يومه وهو عارف وين يروح','استقبلت أكثر من ٤٠ موظف جديد'],
@@ -4053,7 +4054,7 @@ const COPY={
  start:'ابدأ الرحلة',guide:'',walk:'المحطة التالية',next:'اكتملت المهمة',skip:'تخطي',sound:'الصوت',pause:'توقف شوي',resume:'كمل',reset:'ابدأ من جديد',back:'ارجع للموقع',day:'اليوم',file:'ملف الموظف',empty:'هنا بتلقى تفاصيل رحلتك',
  steps:[
  ['الاحتياج','','','وصف وظيفي واضح','استلام الطلب',''],
- ['الفرز والمقابلات','','','حجز ذاتي','موعد مؤكد','٦ من ٦ حجزوا بأنفسهم'],
+ ['الفرز والمقابلات','','','حجز ذاتي','موعد مؤكد','+١٠ حجزوا بأنفسهم'],
  ['العرض الوظيفي','','','بيانات العرض مطابقة','تم تصحيح العقد',''],
  ['قبل المباشرة','','','الجهاز جاهز','بطاقة الدخول مفعلة',''],
  ['أول يوم','','','ترحيب الفريق','موعد التعارف','استقبلت أكثر من ٤٠ موظف جديد'],
@@ -4061,7 +4062,7 @@ const COPY={
  box:['الجهاز','البريد','البطاقة','المصباح'],piece:'قطعة',wait:'شوف وش تجهز لك',remind:'باقي شهر ووصل التذكير',end:'وصل وثبت',
  lines:['موظف بدأ صح','وشركة كسبت شخص كان ممكن يضيع من أول شهر','ورا كل هذا ثامر الشهري'],
  audit:'دققت أكثر من ٢٠٠٠ ملف قبل زيارة سباهي وحصل المستشفى على الاعتماد',report:'تقرير المقابلة في نفس اليوم',
- projects:'شوف مشاريعي',contact:'خلنا نتكلم',again:'العب من جديد',share:'شارك الرحلة',copied:'نسخت الرابط',copy:'انسخ رابط الرحلة',digits:'٠١٢٣٤٥٦٧٨٩'
+ projects:'شوف مشاريعي',contact:'خلنا نتكلم',home:'ارجع للموقع',again:'العب من جديد',share:'شارك الرحلة',copied:'نسخت الرابط',copy:'انسخ رابط الرحلة',digits:'٠١٢٣٤٥٦٧٨٩'
 };
 const CONFIG={night:'#05080e',fog:'#0b111c',gold:'#d8b36e',light:'#ebcb8e',core:'#fff3d6',done:'#86d9aa',hint:6,idle:12,read:10,walk:.75,ending:15,scan:5,tiers:[1.25,1.5,2]};
 const $=id=>document.getElementById(id),C=COPY,K=CONFIG,pi=Math.PI,tau=pi*2,
@@ -4126,7 +4127,7 @@ class HUD{
  ending(){this.show('ending');$('shade').hidden=true;$('beam').style.opacity=0;$('skip').hidden=false;$('ending').replaceChildren(el('h2',C.end))}
  result(){this.show('result');$('skip').hidden=true;let r=$('result'),facts=el('div','','facts'),buttons=el('div','','grid');
  facts.append(...[C.steps[4][5],C.steps[5][5],C.steps[1][5],C.report,C.audit].map(x=>el('p',x)));
- for(let k of ['projects','contact','again','share']){let link=['projects','contact'].includes(k),b=el(link?'a':'button',C[k],k==='projects'?'primary':'');if(link)b.href='/'+k+'/';
+ for(let k of ['projects','contact','home','again','share']){let link=['projects','contact','home'].includes(k),b=el(link?'a':'button',C[k],k==='projects'?'primary':'');if(link)b.href=k==='home'?'/':'/'+k+'/';
  b.onclick=()=>{event('end_click',{button:k});if(k==='again')game.start();if(k==='share')this.share(b)};buttons.append(b)}
  r.replaceChildren(el('h2',C.file),el('p',C.me),el('p',C.line),buttons,facts);
  r.append(el('p',C.matla));if(game.details.length)r.append(this.grid(game.details));r.scrollTop=0}
