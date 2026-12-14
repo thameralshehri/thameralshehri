@@ -159,7 +159,13 @@ body.mobile #shade{background:#09182477;backdrop-filter:blur(4px)}
 .workpage .tabs button{padding:6px;flex:1}
 .workpage .do:disabled{opacity:.4}
 @media(max-height:605px){#push,#speech{top:calc(var(--top) + 60px)}#paper.mobileUI{border-radius:27px}#impact{bottom:8px}#go{max-width:40%}}
-</style><style id="site-fixes">.sheet0 .eyebrow{display:block;text-align:center;font:500 clamp(30px,8vw,42px)/1.2 Hayyakum,system-ui;font-feature-settings:"liga" 0;color:#9a7432;margin:2px 0 4px}
+</style><style id="site-fixes">.contract-task{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(23,72,74,.08);border-inline-start:3px solid #9a7432}
+.contract-task strong{display:block;font-size:15px;color:#17484a;margin-bottom:2px}
+.contract-task p{margin:0;font-size:14px;line-height:1.7}
+.contract-hint{font-size:13px;opacity:.7;margin-top:2px}
+.contract-meter{display:inline-block;margin:10px 0 2px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(154,116,50,.14);color:#7a5a24}
+.contract-meter.all{background:rgba(46,125,80,.14);color:#2e7d50}
+.sheet0 .eyebrow{display:block;text-align:center;font:500 clamp(30px,8vw,42px)/1.2 Hayyakum,system-ui;font-feature-settings:"liga" 0;color:#9a7432;margin:2px 0 4px}
 .sheet0 .headline{text-align:center;font-size:clamp(24px,6.4vw,30px)!important}
 .sheet0 .meta{text-align:center}
 .offer-pay{margin:18px 0 16px;padding:16px 14px 14px;text-align:center;border:1.5px dashed rgba(154,116,50,.55);border-radius:16px;background:linear-gradient(180deg,rgba(235,203,142,.22),rgba(235,203,142,.06))}
@@ -4047,7 +4053,7 @@ const COPY={
  outcome:['وصلت رغبتك لفريق التوظيف','تم تأكيد الحجز','تم اعتماد المطابقة','تم استلام العهدة','تم تأكيد اللقاء','تم توثيق التقييم'],
  need:'من مدير الإدارة\nنحتاج شخص يجيد فرز السير وإجراء المقابلات وباقي المهام موزعة على الفريق',skills:['إعداد الرواتب','فرز السير','إدارة المخزون','إجراء المقابلات'],post:'نشر الإعلان',feedback:'عاد الطلب من المدير لاختلاف المهارات عن احتياج الفريق',
  invite:'يسعدنا التعرف عليك في مقابلة عن بعد\nمدة اللقاء ٣٠ دقيقة',date:'الثلاثاء   /   بتوقيت الرياض',book:'تأكيد الموعد',
- headers:['البند','العرض','مسودة العقد'],terms:[['المقر','جدة','الرياض'],['القسم','التوظيف','التدريب'],['الدوام','كامل','جزئي']],contract:'يتولى الموظف مهام القسم الواردة في العرض المعتمد وفق مقر العمل ونوع الدوام المتفق عليهما',approve:'اعتماد المطابقة',mismatch:'تعذر الاعتماد لوجود اختلاف بين النسختين',
+ headers:['البند','العرض','مسودة العقد'],terms:[['المقر','جدة','الرياض'],['القسم','التوظيف','التدريب'],['الدوام','كامل','جزئي']],contract:'يتولى الموظف مهام القسم الواردة في العرض المعتمد وفق مقر العمل ونوع الدوام المتفق عليهما',approve:'اعتماد المطابقة',mismatch:'لسى فيه بند في المسودة ما يطابق العرض دوره وصححه',taskTitle:'مهمتك قبل التوقيع',taskText:'العقد لازم يطابق العرض الوظيفي حرف بحرف قارن كل بند في المسودة مع العرض ولو لقيت بند مختلف صححه وبعدها اعتمد',tapHint:'اضغط على أي قيمة في عمود مسودة العقد عشان تغيرها',matched:'البنود المطابقة',of:'من',
  ticket:'طلب تسليم   /   قسم الموارد البشرية',tools:['الحاسب المحمول','البريد الوظيفي','بطاقة الدخول','إشعار المدير بالمباشرة'],ready:'جاهز',pending:'معلق',handover:'تسليم العهدة',waiting:'طلب التسليم ما زال معلق',
  first:'من المدير المباشر\nزميلنا الجديد باشر اليوم في قسم التوظيف وودنا نعرفه بزملائه المباشرين',to:'إلى',people:['إدارة التقنية','فريق التوظيف','كل الفروع'],msg:'صباح الخير يا فريق\nانضم لنا زميل جديد اليوم ونتقابل بعد قليل في قاعة الاجتماعات للترحيب فيه',deliver:'إرسال',reply:'مسودة محفوظة بانتظار تحديد الفريق المعني',
  eval:'نهاية التجربة في اليوم ١٨٠\nالمدير يحتاج ٣٠ يوم لمراجعة الأداء وتوثيق القرار',reminder:'جدولة التذكير',early:'هذا موعد المراجعة النصفية',late:'انتهت المهلة قبل اكتمال المراجعة'
@@ -4307,11 +4313,14 @@ const play={
  add(dict.eyebrow[i],'eyebrow');add(dict.title[i],'headline');
  if(i===2){
   if(d.issue==null){d.issue=Math.floor(Math.random()*3);d.values=dict.terms.map((v,j)=>j===d.issue?1:0)}
+  let task=add('','contract-task');out('strong',dict.taskTitle,'',task);out('p',dict.taskText,'',task);
   let table=add('','terms');for(let label of dict.headers)out('b',label,'',table);
+  let score=()=>{let ok=d.values.filter(v=>!v).length;meter.textContent=dict.matched+' '+num(ok)+' '+dict.of+' '+num(d.values.length);meter.classList.toggle('all',ok===d.values.length)};
   dict.terms.forEach((row,j)=>{
    out('span',row[0],'',table);out('span',row[1],'',table);
-   let b=button(row[1+d.values[j]],()=>{d.values[j]=1-d.values[j];b.textContent=row[1+d.values[j]];b.ariaLabel=row[0]+' '+row[1+d.values[j]];status.textContent=''},'term',table);b.ariaLabel=row[0]+' '+row[1+d.values[j]]
+   let b=button(row[1+d.values[j]],()=>{d.values[j]=1-d.values[j];b.textContent=row[1+d.values[j]];b.ariaLabel=row[0]+' '+row[1+d.values[j]];status.textContent='';score()},'term',table);b.ariaLabel=row[0]+' '+row[1+d.values[j]]
   });
+  add(dict.tapHint,'contract-hint');let meter=add('','contract-meter');score();
   add(dict.contract,'fine');let status=add('','status');
   action(dict.approve,()=>{if(d.values.some(Boolean))status.textContent=dict.mismatch;else{audio.tone(147,.48,0,true);this.complete()}})
  }
