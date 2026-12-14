@@ -159,7 +159,18 @@ body.mobile #shade{background:#09182477;backdrop-filter:blur(4px)}
 .workpage .tabs button{padding:6px;flex:1}
 .workpage .do:disabled{opacity:.4}
 @media(max-height:605px){#push,#speech{top:calc(var(--top) + 60px)}#paper.mobileUI{border-radius:27px}#impact{bottom:8px}#go{max-width:40%}}
-</style><style id="site-fixes">#skip{display:none!important}#result:not([hidden]){background:rgba(6,9,15,.97)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.7)}body:has(#result:not([hidden])) #ending{opacity:0;pointer-events:none}</style>
+</style><style id="site-fixes">.sheet0 .eyebrow{display:block;text-align:center;font:500 clamp(30px,8vw,42px)/1.2 Hayyakum,system-ui;font-feature-settings:"liga" 0;color:#9a7432;margin:2px 0 4px}
+.sheet0 .headline{text-align:center;font-size:clamp(24px,6.4vw,30px)!important}
+.sheet0 .meta{text-align:center}
+.offer-pay{margin:18px 0 16px;padding:16px 14px 14px;text-align:center;border:1.5px dashed rgba(154,116,50,.55);border-radius:16px;background:linear-gradient(180deg,rgba(235,203,142,.22),rgba(235,203,142,.06))}
+.offer-pay small{display:block;font-size:13px;opacity:.7}
+.offer-pay strong{display:block;font:500 clamp(28px,7.6vw,36px)/1.3 Hayyakum,system-ui;font-feature-settings:"liga" 0;color:#9a7432;margin:2px 0}
+.offer-pay em{display:block;font-style:normal;font-size:13px;opacity:.75}
+.offer-list{display:grid;gap:0;margin:0 0 18px;border-top:1px solid rgba(23,72,74,.15)}
+.offer-list div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:baseline;padding:11px 2px;border-bottom:1px solid rgba(23,72,74,.15);text-align:start}
+.offer-list b{font-weight:700;opacity:.75;font-size:14px}
+.offer-list span{font-size:15px;line-height:1.6}
+#skip{display:none!important}#result:not([hidden]){background:rgba(6,9,15,.97)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.7)}body:has(#result:not([hidden])) #ending{opacity:0;pointer-events:none}</style>
 </head><body>
 <canvas id="sky"></canvas><canvas id="stage"></canvas><canvas id="fx"></canvas><div id="shade"></div><div id="beam"></div>
 <div id="surface"><div id="targets"></div></div>
@@ -4024,12 +4035,12 @@ const COPY={
  ends:[['٩:٣٠ ص','١٢:٠٠ م','٢:٣٠ م'],['١٠:٠٠ ص','١:٣٠ م','٤:٠٠ م'],['١٠:٣٠ ص','١١:٣٠ ص','٢:٠٠ م']],
  effects:['وصلك وصف الوظيفة قبل التقديم','حجزت بنفسك بدون مراسلات مع الموارد البشرية','انضبط العقد قبل التوقيع','جهازك وبطاقتك جاهزين قبل أول يوم','الفريق بانتظارك وموعد التعارف في تقويمك','وصل التذكير لمديرك قبل نهاية التجربة بشهر'],
  joke:['مين اللي حط الاجتماع وقت الغدا؟','أنت يا أبو خالد','طيب ليه وافقتوا؟'],boss:'الرئيس التنفيذي',peer:'زميلك',behindKey:'خلف الكواليس',returnOffice:'رجوع للمقر',
- pack:['حاسب العمل','بطاقة الدخول','البريد الوظيفي'],packState:['الجهاز جاهز باسمك','تم تفعيل الدخول','وصلت رسالة الترحيب'],receive:'استلام',greeting:'حياك الله بيننا',lead:'مديرك المباشر',firstMessage:'صباح الخير نورتنا مكتبك جاهز وقهوتك علينا وش تشرب؟',drinks:['قهوة سعودية','شاي','قهوة سوداء'],delivered:'تمت القراءة',colleague:'فريقك',coffee:'من عيوني نتقابل الساعة ١٠ في صالة الفريق',welcome:'لقاء التعارف',meet:'تأكيد الحضور',reviewDays:['جلسة تعارف مع المدير','مراجعة منتصف التجربة','تذكير المدير بالتقييم','توثيق القرار'],review:'متابعة التجربة',reviewed:'تم توثيق التقييم في وقته',follow:'تأكيد الاطلاع',autoReminder:'تذكير تلقائي',received:'تم الاستلام',introLabel:'فرصة وظيفية',role:'أخصائي توظيف',roleText:'فريق الموارد البشرية   ·   جدة',roleInfo:['فرز السير الذاتية وإجراء المقابلات','العمل من المكتب بدوام كامل','مقابلة عن بعد مدتها ٣٠ دقيقة'],roleTabs:['المهام','طبيعة العمل','المقابلة'],apply:'تقديم الطلب',saved:'وصل طلبك لفريق التوظيف',simLabel:'محاكاة داخل اللعبة',fromTo:'إلى',
+ pack:['حاسب العمل','بطاقة الدخول','البريد الوظيفي'],packState:['الجهاز جاهز باسمك','تم تفعيل الدخول','وصلت رسالة الترحيب'],receive:'استلام',greeting:'حياك الله بيننا',lead:'مديرك المباشر',firstMessage:'صباح الخير نورتنا مكتبك جاهز وقهوتك علينا وش تشرب؟',drinks:['قهوة سعودية','شاي','قهوة سوداء'],delivered:'تمت القراءة',colleague:'فريقك',coffee:'من عيوني نتقابل الساعة ١٠ في صالة الفريق',welcome:'لقاء التعارف',meet:'تأكيد الحضور',reviewDays:['جلسة تعارف مع المدير','مراجعة منتصف التجربة','تذكير المدير بالتقييم','توثيق القرار'],review:'متابعة التجربة',reviewed:'تم توثيق التقييم في وقته',follow:'تأكيد الاطلاع',autoReminder:'تذكير تلقائي',received:'تم الاستلام',introLabel:'فرصة وظيفية',role:'أخصائي توظيف',roleText:'فريق الموارد البشرية   ·   جدة',roleInfo:['فرز السير الذاتية وإجراء المقابلات','العمل من المكتب بدوام كامل','مقابلة عن بعد مدتها ٣٠ دقيقة'],roleTabs:['المهام','طبيعة العمل','المقابلة'],apply:'تقديم الطلب',offerPayLabel:'الراتب',offerPay:'مليون ريال بالشهر',offerJoke:'نمزح معك الراتب الحقيقي نتفق عليه في المقابلة',offerPerkLabel:'الميزة الأهم',offerPerk:'فريق يجهز لك كل شي قبل ما توصل',offerAccept:'أبي هالوظيفة',saved:'وصل طلبك لفريق التوظيف',simLabel:'محاكاة داخل اللعبة',fromTo:'إلى',
 
  close:'العودة للمكتب',office:'المقر',desk:{
- eyebrow:['إعلان وظيفي','دعوة مقابلة','نسخة محاكاة للاطلاع','قبل المباشرة','محادثة الفريق','ملف التجربة'],
+ eyebrow:['عرض وظيفي','دعوة مقابلة','نسخة محاكاة للاطلاع','قبل المباشرة','محادثة الفريق','ملف التجربة'],
  title:['أخصائي توظيف','مقابلة الموارد البشرية','مراجعة عقد العمل','أغراضك جاهزة','صباح أول يوم','فترة التجربة'],
- outcome:['وصل طلبك لفريق التوظيف','تم تأكيد الحجز','تم اعتماد المطابقة','تم استلام العهدة','تم تأكيد اللقاء','تم توثيق التقييم'],
+ outcome:['وصلت رغبتك لفريق التوظيف','تم تأكيد الحجز','تم اعتماد المطابقة','تم استلام العهدة','تم تأكيد اللقاء','تم توثيق التقييم'],
  need:'من مدير الإدارة\nنحتاج شخص يجيد فرز السير وإجراء المقابلات وباقي المهام موزعة على الفريق',skills:['إعداد الرواتب','فرز السير','إدارة المخزون','إجراء المقابلات'],post:'نشر الإعلان',feedback:'عاد الطلب من المدير لاختلاف المهارات عن احتياج الفريق',
  invite:'يسعدنا التعرف عليك في مقابلة عن بعد\nمدة اللقاء ٣٠ دقيقة',date:'الثلاثاء   /   بتوقيت الرياض',book:'تأكيد الموعد',
  headers:['البند','العرض','مسودة العقد'],terms:[['المقر','جدة','الرياض'],['القسم','التوظيف','التدريب'],['الدوام','كامل','جزئي']],contract:'يتولى الموظف مهام القسم الواردة في العرض المعتمد وفق مقر العمل ونوع الدوام المتفق عليهما',approve:'اعتماد المطابقة',mismatch:'تعذر الاعتماد لوجود اختلاف بين النسختين',
@@ -4300,8 +4311,10 @@ const play={
   action(dict.approve,()=>{if(d.values.some(Boolean))status.textContent=dict.mismatch;else{audio.tone(147,.48,0,true);this.complete()}})
  }
  if(i===0){
-  add(C.roleText,'meta');let row=add('','tabs');C.roleTabs.forEach((txt,j)=>button(txt,()=>{d.tab=j;this.render()},(d.tab||0)===j?'on':'',row));
-  add(C.roleInfo[d.tab||0],'appointment note');action(C.apply,()=>{this.complete()})
+  add(C.roleText,'meta');
+  let pay=add('','offer-pay');out('small',C.offerPayLabel,'',pay);out('strong',C.offerPay,'',pay);out('em',C.offerJoke,'',pay);
+  let list=add('','offer-list');[[C.roleTabs[0],C.roleInfo[0]],[C.roleTabs[1],C.roleInfo[1]],[C.roleTabs[2],C.roleInfo[2]],[C.offerPerkLabel,C.offerPerk]].forEach(([k,v])=>{let r=out('div','','',list);out('b',k,'',r);out('span',v,'',r)});
+  action(C.offerAccept,()=>{this.complete()})
  }
  if(i===3){
   let kit=add('','kit'),note=add('','status');
