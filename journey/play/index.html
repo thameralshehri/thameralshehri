@@ -4034,7 +4034,11 @@ const COPY={
  dates:['الأحد','الإثنين','الثلاثاء'],times:[['٩:٠٠ ص','١١:٣٠ ص','٢:٠٠ م'],['٩:٣٠ ص','١:٠٠ م','٣:٣٠ م'],['١٠:٠٠ ص','١١:٠٠ ص','١:٣٠ م']],
  ends:[['٩:٣٠ ص','١٢:٠٠ م','٢:٣٠ م'],['١٠:٠٠ ص','١:٣٠ م','٤:٠٠ م'],['١٠:٣٠ ص','١١:٣٠ ص','٢:٠٠ م']],
  effects:['وصلك وصف الوظيفة قبل التقديم','حجزت بنفسك بدون مراسلات مع الموارد البشرية','انضبط العقد قبل التوقيع','جهازك وبطاقتك جاهزين قبل أول يوم','الفريق بانتظارك وموعد التعارف في تقويمك','وصل التذكير لمديرك قبل نهاية التجربة بشهر'],
- joke:['مين اللي حط الاجتماع وقت الغدا؟','أنت يا أبو خالد','طيب ليه وافقتوا؟'],boss:'الرئيس التنفيذي',peer:'زميلك',behindKey:'خلف الكواليس',returnOffice:'رجوع للمقر',
+ joke:[['b','مين اللي حط الاجتماع وقت الغدا؟'],['p','أنت يا أبو خالد'],['b','طيب ليه وافقتوا؟',2.2],
+['b','لحظة لحظة أنت الموظف الجديد صح؟'],['b','عندي سؤال سريع بس'],
+['b','كم موظف نحتاج السنة الجاية؟ أبي الرقم الحين'],['p','يا أبو خالد توه مكمل أسبوع',1],
+['b','ليه التوظيف ياخذ شهر؟ أنا أوظف في يوم'],['b','وأبي تقرير بكرة الصبح بس لا يكون طويل'],
+['p','تبيه مختصر ولا مفصل؟'],['b','الاثنين',1.2],['b','يلا عندي اجتماع ثاني وأنتم كملوا']],boss:'الرئيس التنفيذي',peer:'زميلك',behindKey:'خلف الكواليس',returnOffice:'رجوع للمقر',
  pack:['حاسب العمل','بطاقة الدخول','البريد الوظيفي'],packState:['الجهاز جاهز باسمك','تم تفعيل الدخول','وصلت رسالة الترحيب'],receive:'استلام',greeting:'حياك الله بيننا',lead:'مديرك المباشر',firstMessage:'صباح الخير نورتنا مكتبك جاهز وقهوتك علينا وش تشرب؟',drinks:['قهوة سعودية','شاي','قهوة سوداء'],delivered:'تمت القراءة',colleague:'فريقك',coffee:'من عيوني نتقابل الساعة ١٠ في صالة الفريق',welcome:'لقاء التعارف',meet:'تأكيد الحضور',reviewDays:['جلسة تعارف مع المدير','مراجعة منتصف التجربة','تذكير المدير بالتقييم','توثيق القرار'],review:'متابعة التجربة',reviewed:'تم توثيق التقييم في وقته',follow:'تأكيد الاطلاع',autoReminder:'تذكير تلقائي',received:'تم الاستلام',introLabel:'فرصة وظيفية',role:'أخصائي توظيف',roleText:'فريق الموارد البشرية   ·   جدة',roleInfo:['فرز السير الذاتية وإجراء المقابلات','العمل من المكتب بدوام كامل','مقابلة عن بعد مدتها ٣٠ دقيقة'],roleTabs:['المهام','طبيعة العمل','المقابلة'],apply:'تقديم الطلب',offerPayLabel:'الراتب',offerPay:'مليون ريال بالشهر',offerJoke:'نمزح معك الراتب الحقيقي نتفق عليه في المقابلة',offerPerkLabel:'الميزة الأهم',offerPerk:'فريق يجهز لك كل شي قبل ما توصل',offerAccept:'أبي هالوظيفة',saved:'وصل طلبك لفريق التوظيف',simLabel:'محاكاة داخل اللعبة',fromTo:'إلى',
 
  close:'العودة للمكتب',office:'المقر',desk:{
@@ -4218,10 +4222,11 @@ const moment={
  let dir=cos(r.yaw-r.a)>0?1:-1;
  this.side=dir;this.a=r.a+dir*.51;this.line=-1;this.cam=r.yaw;this.x=r.x;this.z=r.z
  }
- this.age+=dt;if(this.age>8.7){this.state='over';$('speech').hidden=true;return}
- let n=this.age<1.13?-1:this.age<3.55?0:this.age<5.05?1:this.age<5.75?-1:this.age<7.86?2:-1;
- if(this.line!==n){this.line=n;if(n>=0){
- let b=$('speech');b.replaceChildren(el('b',n===1?C.peer:C.boss),el('span',C.joke[n]));b.className=n===1?'peer':'';audio.tone(n===1?363:231,.37)
+ if(!this.sched){let t=1.13;this.sched=C.joke.map(([w,txt,g])=>{let d=1.25+txt.length*.065,o={w,txt,a:t,b:t+d};t+=d+(g||.4);return o});this.leaveAt=t;this.endAt=t+1.6}
+ this.age+=dt;if(this.age>this.endAt){this.state='over';$('speech').hidden=true;return}
+ let n=this.sched.findIndex(o=>this.age>=o.a&&this.age<o.b);
+ if(this.line!==n){this.line=n;if(n>=0){let o=this.sched[n],peer=o.w==='p';
+ let b=$('speech');b.replaceChildren(el('b',peer?C.peer:C.boss),el('span',o.txt));b.className=peer?'peer':'';audio.tone(peer?363:231,.37)
  }}
  $('speech').hidden=n<0
  }
@@ -4230,13 +4235,13 @@ function actors(w,scene,geo){
  let figures=new T.InstancedMesh(new T.SphereGeometry(.5,10,7),new T.MeshStandardMaterial({roughness:.8}),84);
  figures.frustumCulled=false;scene.add(figures);let o=new T.Object3D(),color=new T.Color();
  w.act=()=>{
- let m=moment,t=m.age,walkIn=ease(t/1.65),leave=ease((t-7.12)/1.58);
+ let m=moment,t=m.age,walkIn=ease(t/1.65),leave=ease((t-(m.leaveAt||7.12))/1.58);
  figures.visible=m.state==='scene'&&roam.active;
  if(!figures.visible)return;let count=0;
  for(let k=0;k<2;k++){
  let a=m.cam,b=(k?.91:-1.09-1.67*(1-walkIn)+leave*3.49),fwd=k?3.89:4.83-walkIn*1.61-leave*.9;
  let x=m.x+sin(a)*fwd+cos(a)*b,z=m.z-cos(a)*fwd+sin(a)*b,rot=-a+(k?-.75:.84+leave*.62);
- if(m.line>=0&&k===(m.line===1?1:0)){
+ if(m.line>=0&&k===(m.sched&&m.sched[m.line]&&m.sched[m.line].w==='p'?1:0)){
  let point=new T.Vector3(x,2.12,z).project(w.eye),bubble=$('speech'),bw=bubble.offsetWidth;
  let left=Math.max(bw/2+10,Math.min(W-bw/2-10,W*(1+point.x)*.5));
  bubble.style.left=left+'px';bubble.style.top=Math.max(H<490?63:122,Math.min(H*.47,H*(1-point.y)*.5-bubble.offsetHeight-12))+'px'
