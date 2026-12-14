@@ -4800,4 +4800,35 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();audio.s
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;audio.sync()}).observe($('fx'));
 resize();requestAnimationFrame(frame);
 setup();
+
+/* ---- guide: a gold "take me there" button that walks the employee to the next unvisited room ---- */
+(()=>{
+ const btn=document.createElement('button');btn.id='guide';btn.type='button';btn.hidden=true;document.body.appendChild(btn);
+ const css=document.createElement('style');css.textContent='#guide{position:fixed;z-index:40;white-space:nowrap;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 16px;border:0;border-radius:999px;font:500 16px/1 Hayyakum,system-ui;color:#120d04;background:linear-gradient(90deg,#c99f55,#ebcb8e 55%,#c99f55);box-shadow:0 12px 34px -10px rgba(216,179,110,.7);cursor:pointer;font-feature-settings:"liga" 0;transition:transform .16s cubic-bezier(.23,1,.32,1)}#guide:active{transform:translateX(-50%) scale(.96)}#guide i{width:28px;height:28px;border-radius:50%;background:#120d04;display:grid;place-items:center}#guide i::before{content:"";width:0;height:0;border-block:6px solid transparent;border-inline-end:9px solid #ebcb8e;margin-inline-start:2px}#guide.run{background:#0c1421;color:#ebcb8e;box-shadow:inset 0 0 0 1px rgba(235,203,142,.5)}#guide.run i::before{border:0;width:9px;height:9px;background:#ebcb8e;border-radius:2px;margin:0}#guide.pulse{animation:gp 2.2s ease-in-out infinite}@keyframes gp{50%{box-shadow:0 12px 44px -4px rgba(235,203,142,.95)}}@media (prefers-reduced-motion:reduce){#guide.pulse{animation:none}}';document.head.appendChild(css);
+ let to=null,idle=0,lastLabel='';
+ const next=()=>{for(let k=0;k<6;k++)if(!seen.has(k))return k;return null};
+ const stop=()=>{to=null;roam.jx=roam.jy=0};
+ btn.onclick=()=>{if(to!=null){stop();return}to=next();idle=0};
+ $('stick').addEventListener('pointerdown',stop,true);
+ addEventListener('keydown',e=>{if(/^(Arrow|Key[WASD])/.test(e.code))stop()});
+ const base=roam.update.bind(roam);
+ roam.update=function(dt){
+  if(to!=null){
+   if(seen.has(to)||!this.active){stop()}else{
+    let [tx,tz]=loc(to*step,6.7),dx=tx-this.x,dz=tz-this.z,m=Math.hypot(dx,dz)||1;dx/=m;dz/=m;
+    this.jy=dx*Math.sin(this.yaw)-dz*Math.cos(this.yaw);this.jx=dx*Math.cos(this.yaw)+dz*Math.sin(this.yaw);
+   }
+  }
+  base(dt);
+  if(to!=null&&this.near&&this.room===to)stop();
+  idle=(Math.hypot(this.jx,this.jy)>.08||this.keys.size)?0:idle+dt;
+  const n=next(),show=this.active&&!blocked()&&n!=null&&!(this.near&&this.room===n&&to==null);
+  btn.hidden=!show;
+  if(show){
+   const label=to!=null?C.stop:C.auto+' '+C.rooms[n];
+   if(label!==lastLabel){btn.innerHTML='<i aria-hidden="true"></i>';btn.append(label);lastLabel=label}
+   btn.classList.toggle('run',to!=null);btn.classList.toggle('pulse',to==null&&idle>3);
+  }
+ };
+})();
 </script></body></html>
