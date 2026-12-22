@@ -464,3 +464,9 @@ body{font-feature-settings:"calt" 0}
 }
 
 @media (min-width:900px){.creds{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}}
+
+/* hero: keep the claim clear of the name's dots and of the portrait */
+.hero__claim{margin-top:clamp(20px,5.4vw,40px);position:relative;z-index:1;text-shadow:0 2px 14px rgba(5,8,14,.95)}
+@media (min-width:900px){.hero__figure{width:min(48vw,660px,calc(100svh - 330px))}}
+@media (max-width:899px){.hero__claim{margin-bottom:12px}}
+@media (min-width:900px) and (max-width:1199px){.hero__details{display:none}}
