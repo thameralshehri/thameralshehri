@@ -54,7 +54,8 @@ function place(q,v,j){const p=[];for(let i=0;i<4;i++)p.push(v.x+(q[i*2]+j)*v.s,v
 async function play(a,b,fps){const t0=performance.now(),n=Math.abs(b-a),d=Math.sign(b-a);if(RM){fi=b;return}return new Promise(r=>{const f=t=>{const k=cl(Math.floor((t-t0)/1000*fps),0,n);fi=a+d*k;k<n?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
 
 /* ---------- صوت ---------- */
-let AC=null,out=null,muted=store.get('mute',false),ringT=null,voice=null,backV=null,VT=null;
+const VO=new Audio();VO.preload='auto';VO.setAttribute('playsinline','');
+let AC=null,out=null,muted=store.get('mute',false),ringT=null,VT=null;
 function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();out=AC.createGain();out.gain.value=muted?0:.8;out.connect(AC.destination);room()}if(AC.state!=='running')AC.resume().catch(()=>{})}
 function room(){const b=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.985+(Math.random()*2-1)*.015;d[i]=l*Math.min(1,i/4000,(d.length-i)/4000)}const s=AC.createBufferSource(),q=AC.createGain();s.buffer=b;s.loop=true;q.gain.value=.22;s.connect(q).connect(out);s.start()}
 function tone(f,t,d,v,type='sine',f2){if(!AC)return;const o=AC.createOscillator(),q=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);f2&&o.frequency.exponentialRampToValueAtTime(f2,s+d);q.gain.setValueAtTime(0,s);q.gain.linearRampToValueAtTime(v,s+.006);q.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(q).connect(out);o.start(s);o.stop(s+d+.02)}
@@ -64,9 +65,9 @@ function buzz(d){for(let i=0;i<d*24;i++)tone(150+(i%2)*14,i/24,.05,.075,'triangl
 function ringOnce(){[523,659,784,659,880,784].forEach((f,i)=>mar(f,i*.17));buzz(.9);shake=1;setTimeout(()=>shake=0,950)}
 function ringOn(){ringOff();ringOnce();ringT=setInterval(ringOnce,2300)}function ringOff(){clearInterval(ringT);ringT=null;shake=0}
 const ding=()=>{mar(784,0);mar(1175,.13);buzz(.3);shake=1;setTimeout(()=>shake=0,350)},tap=()=>tone(1500,0,.04,.05);
-function setMute(m){muted=m;store.set('mute',m);$('#mute').setAttribute('aria-pressed',m);$('#mute').setAttribute('aria-label',m?'تشغيل الصوت':'كتم الصوت');if(out)out.gain.value=m?0:.8;if(voice)voice.muted=m;if(backV)backV.muted=m}
+function setMute(m){muted=m;store.set('mute',m);$('#mute').setAttribute('aria-pressed',m);$('#mute').setAttribute('aria-label',m?'تشغيل الصوت':'كتم الصوت');if(out)out.gain.value=m?0:.8;VO.muted=m}
 $('#mute').onclick=()=>{audio();setMute(!muted)};setMute(muted);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){voice&&!voice.paused&&(voice.pause(),voice._p=1);AC&&AC.suspend().catch(()=>{})}else{AC&&AC.resume().catch(()=>{});voice&&voice._p&&(voice._p=0,voice.play().catch(()=>{}))}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){VO.paused||VO.ended||(VO.pause(),VO._p=1);AC&&AC.suspend().catch(()=>{})}else{AC&&AC.resume().catch(()=>{});VO._p&&(VO._p=0,VO.play().catch(()=>{}))}});
 
 /* ---------- شاشات الجوال ---------- */
 const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>';
@@ -88,7 +89,7 @@ const JOKE={8:'القهوة بعدين، شف{|ي} وش وصلك',9:'التمر�
 scr.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;tap();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');toast(T(JOKE[b.dataset.a]||'النتيجة تنتظرك في الإيميل'))});
 const lock=n=>`<div class="wall lock">${bar()}<div class="clk">${clock[cur]||'5:52'}</div><div class="dt">الثلاثاء</div>${n?`<button class="ntf" type="button" id="open"><svg viewBox="0 0 50 50"><rect width="50" height="50" rx="13" fill="#8f2a28"/><path d="M11 16h28v19H11zM11 17l14 10 14-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>ثامر الشهري</b><span>${T(S.head)}</span></span></button>`:''}${hb}</div>`;
 const incoming=k=>`<div class="wall ring">${bar()}<div class="av">ث</div><h3>ثامر الشهري</h3><p>${k?'يتصل بك مرة ثانية':'يتصل بك'}</p><div class="acts"><button type="button" class="y" id="yes"><i>${PH}</i>رد</button><button type="button" class="n" id="no"><i>${PH}</i>رفض</button></div>${hb}</div>`;
-const live=()=>`<div class="wall ring live">${bar()}<div class="av">ث</div><h3>ثامر الشهري</h3><p id="tm">00:00</p><div class="wav">${'<i></i>'.repeat(15)}</div><div class="sub" aria-live="polite"><span id="sub"></span></div><button type="button" class="hang" id="hang" aria-label="إنهاء المكالمة">${PH}</button>${hb}</div>`;
+const live=()=>`<div class="wall ring live">${bar()}<div class="av">ث</div><h3>ثامر الشهري</h3><p id="tm">00:00</p><div class="wav">${'<i></i>'.repeat(15)}</div><div class="sub" aria-live="polite"><span id="sub"></span></div><div class="pk" id="pk"></div><button type="button" class="hang" id="hang" aria-label="إنهاء المكالمة">${PH}</button>${hb}</div>`;
 const pdf=()=>S.id==='offer'||S.id==='fresh';
 const mail=sum=>`<div class="mail">${bar()}<div class="mh"><button type="button" id="mback" aria-label="رجوع للبريد"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>البريد الوارد</button></div><div class="mb" tabindex="0"><h3>${T(S.head)}</h3><div class="fr"><div class="a">ث</div><div><b>ثامر الشهري</b><small>${name?'إلى '+esc(name):'إلي'}</small></div><time>${clock[cur]||'5:52'}</time></div><p>${name?`أهلا ${esc(name)}،`:'أهلا بك،'}</p>${sum?'<p>مثل ما وعدتك في المكالمة، هذا كلامنا مكتوب.</p>':''}<p>${T(S.lead)}</p><p>${T(S.why)}</p><p>${S.kind==='no'||S.kind==='wait'?'وللأمانة، ':''}${T(S.good)}</p><p>${T(S.next)}</p>${pdf()?`<button type="button" class="att" id="att"><i>PDF</i><span>العرض الوظيفي<small>240 ك.ب</small></span></button>`:''}<p class="sg">تحياتي،<br>ثامر الشهري<br><small>أخصائي استقطاب</small></p><div id="thr"></div></div><div class="mt"><button type="button" id="del"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/></svg>حذف</button><button type="button" id="rep"><svg viewBox="0 0 24 24"><path d="M14 7l6 5-6 5v-3.500c-5 0-8 1-10 4 0-5 4-8 10-8z"/></svg>رد</button><button type="button" id="done"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>تم</button></div>${hb}</div>`.replace('3.500c','3.5c').replace('12.500l4.500 4.500L19 7.500','12.5l4.5 4.5L19 7.5');
 const REP={yes:[['موافق{|ة}، ومتحمس{|ة} أبدأ','حياك معنا. بيوصلك كل شي تحتاجه قبل يوم المباشرة.'],['أحتاج وقت أفكر','حقك. خذ{|ي} راحتك لين الخميس، ولو احتجت{|ي} مكالمة أنا موجود.'],['ممكن نتكلم عن الراتب؟','أكيد. بتصل عليك بكرة الساعة 11 ونمشي على العرض بند بند.']],
@@ -108,18 +109,25 @@ function draw(){let bag=store.get('bag',[]).filter(i=>SCENES.some(s=>s.id===i));
 const caption=(b,s)=>{cap.children[0].textContent=b;cap.children[1].textContent=s;cap.classList.add('v')};
 async function fade(k,ms){if(k===cur)return;nxt=k;const t0=performance.now();await new Promise(r=>{const f=t=>{mix=cl((t-t0)/ms,0,1);mix<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});cur=k;nxt=null;mix=0}
 class Stop extends Error{}
-/* الصوت: عنصر audio ينفتح مع لمسة الاختيار عشان آيفون ما يمنعه بعدين */
-
-function clipA(n){const a=new Audio();a.preload='auto';a.n=n;a.muted=true;a.src=`voice/${n}.mp3`;a.bad=!VT;a.onerror=()=>a.bad=true;if(VT){const p=a.play();p&&p.then(()=>{if(!a.on){a.pause();a.currentTime=0}a.muted=muted}).catch(()=>{a.muted=muted})}return a}
+/* الصوت: عنصر واحد ينفتح مع اللمسة، وكل المقاطع تنزل قبل المكالمة */
+const blobs={};
 fetch('voice/t.json').then(r=>r.ok?r.json():null).then(j=>VT=j).catch(()=>{});
+const loadV=n=>blobs[n]??=VT&&VT[n]?fetch(`voice/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[n];return null}):Promise.resolve(null);
+function unlock(){VO.muted=true;VO.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=VO.play();p&&p.then(()=>VO.pause()).catch(()=>{});for(const k in blobs)blobs[k].then(v=>v===null&&delete blobs[k])}
+/* يشغل مقطع ويمشي الكلام معه. اذا ما فيه صوت او علق يكمل بالنص. يرجع رقم الجملة اللي وقف عندها */
+async function say(n,L,sub,stop,from=0){const u=await Promise.race([loadV(n),wait(4000).then(()=>null)]);let at=from,off=false;stop.then(()=>off=true);await 0;if(off)return at;
+  if(u){VO.pause();VO.src=u;VO.muted=muted;const Q=VT[n];const ok=await Promise.race([VO.play().then(()=>true,()=>false),wait(2500).then(()=>false)]);
+    if(ok&&!off){if(from&&Q[from])try{VO.currentTime=Q[from]}catch{}sub(L[from]);let tm;const r=await Promise.race([stop.then(()=>'stop'),new Promise(r=>{let last=-1,still=0;VO.onended=()=>r('end');VO.onerror=()=>r('bad');tm=setInterval(()=>{const c=VO.currentTime;if(document.hidden)return;let i=at;while(i<L.length-1&&c>=Q[i+1]-.1)i++;if(i!==at)sub(L[at=i]);if(VO.ended||VO.duration&&c>=VO.duration-.05)return r('end');still=c===last?still+1:0;last=c;if(still>25)r('bad')},100)})]);clearInterval(tm);VO.onended=VO.onerror=null;VO.pause();if(r!=='bad')return at}
+    if(off)return at}
+  for(let i=at;i<L.length&&!off;i++){sub(L[at=i]);await Promise.race([stop,wait(Math.max(1900,L[i].length*78))])}return at}
 
-async function start(){const me=++run,ok=()=>{if(me!==run)throw new Stop()};audio();ringOff();if(voice){voice.pause();voice=null}
+async function start(){const me=++run,ok=()=>{if(me!==run)throw new Stop()};audio();ringOff();VO.pause()
   try{
     S=draw();acts={hang:0,del:0,no:0};name=$('#nm').value.trim();document.activeElement?.blur();
     app.className='is-run';$('#home').hidden=$('#end').hidden=true;mode='';fi=-1;scr.style.visibility='hidden';
     const end=Math.random()<.62?'sun':'night';
     if(!seq||seq.g!==g||!plates.day||!plates.night){const t=setTimeout(()=>$('#load').hidden=false,250);try{const[q]=await Promise.all([loadSeq(g),plate('day'),plate('night'),plate('sun')]);seq=q;seq.g=g}finally{clearTimeout(t);$('#load').hidden=true}ok()}
-    if(ch==='call'){voice=clipA(`${S.id}-${g}`);backV=clipA('back')}
+    if(ch==='call'){unlock();loadV(`${S.id}-${g}`);for(const k in ANS)loadV(`${k}-${g}`)}
     show(lock(false));fi=0;
     /* أيام الانتظار */
     let sk=false;const skp=new Promise(r=>skip.onclick=()=>{sk=true;tap();r()});skip.hidden=false;const w=ms=>Promise.race([wait(ms),skp]);
@@ -151,14 +159,22 @@ async function start(){const me=++run,ok=()=>{if(me!==run)throw new Stop()};audi
     mode='';scr.inert=true;show(lock(false));move({...homeCam(),b:.0},1100);await play(n[3],n[2]+1,28);fi=-1;scr.style.visibility='hidden';ok();finish();
   }catch(e){if(e instanceof Stop)return;console.error(e);ringOff();$('#load').hidden=skip.hidden=cta.hidden=true;toHome();toast('صار خطأ في التحميل، جرب مرة ثانية')}
 }
-async function call(ok,from=0,again=0){show(live(),true);let done=false,hang=false;const t0=Date.now(),tm=setInterval(()=>{const s=(Date.now()-t0)/1000|0,e=$('#tm');if(e)e.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
-  const bars=[...scr.querySelectorAll('.wav i')];let talk=true;const wv=setInterval(()=>bars.forEach((b,i)=>b.style.height=(talk&&!RM?8+Math.random()*34*Math.sin((i+1)/16*Math.PI):8)+'px'),120);
-  const hp=new Promise(r=>$('#hang').onclick=()=>{hang=true;r()});const L=S.call.map(T),tot=L.reduce((a,l)=>a+l.length,0),sub=l=>{const s=document.createElement('span');s.id='sub';s.textContent=l;$('#sub').replaceWith(s)};let at=from;
-  try{if(again){sub('شكل الخط انقطع علينا. نكمل من وين ما وقفنا.');const b=backV;let on=false;if(b&&!b.bad){b.on=true;b.muted=muted;on=await b.play().then(()=>true,()=>false)}await Promise.race([hp,on?new Promise(r=>{b.onended=r;setTimeout(r,7000)}):wait(2600)]);b&&b.pause();ok()}const V=voice,Q=V&&VT&&VT[V.n];let real=false;if(V&&!V.bad){V.on=true;V.muted=muted;if(Q&&from)V.currentTime=Q[from]}if(V&&!V.bad&&!hang){real=await Promise.race([V.play().then(()=>true,()=>false),wait(2500).then(()=>false)]);if(!real)V.pause()}
-    if(real){let k=-1;await Promise.race([hp,new Promise(r=>{V.onended=r;V.onerror=r;V.ontimeupdate=()=>{if(!V.duration)return;let i=0;if(Q){for(;i<L.length-1&&V.currentTime>=Q[i+1]-.12;i++);}else{const p=V.currentTime/V.duration*tot;let a=0;for(;i<L.length-1&&p>(a+=L[i].length);i++);}if(i!==k){sub(L[k=i]);at=i}}})]);V.pause()}
-    else for(let i=from;i<L.length;i++){if(hang)break;const l=L[at=i];sub(l);talk=true;const d=Math.max(2600,l.length*68);await Promise.race([hp,wait(d-350)]);talk=false;if(!hang)await Promise.race([hp,wait(350)])}
-    ok();if(!hang){talk=false;await wait(500)}tone(480,0,.16,.1);tone(480,.24,.16,.1);await wait(500);ok();return hang&&at<L.length-1?at:true
-  }finally{clearInterval(tm);clearInterval(wv);voice&&voice.pause()}}
+async function call(ok,from=0,again=0){show(live(),true);let hang=false,talk=false;const t0=Date.now(),clk=()=>{const s=(Date.now()-t0)/1000|0;return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},tm=setInterval(()=>{const e=$('#tm');if(e)e.textContent=clk()},500);
+  const bars=[...scr.querySelectorAll('.wav i')],wv=setInterval(()=>bars.forEach((b,i)=>b.style.height=(talk&&!RM?8+Math.random()*34*Math.sin((i+1)/16*Math.PI):8)+'px'),120);
+  const hp=new Promise(r=>$('#hang').onclick=()=>{hang=true;r()}),sub=(l,me)=>{const s=document.createElement('span');s.id='sub';if(me)s.className='meq';s.textContent=l;$('#sub').replaceWith(s)};
+  const line=async k=>{talk=true;const a=await say(`${k}-${g}`,[T(ANS[k].r)],sub,hp);talk=false;return a},L=S.call.map(T);let at=from;
+  try{if(again)await line('back');ok();
+    if(!hang){talk=true;at=await say(`${S.id}-${g}`,L,sub,hp,from);talk=false;ok()}
+    if(hang&&at<L.length-1)return at;
+    if(!hang){/* دور الشخص يتكلم */
+      const pk=$('#pk');pk.innerHTML=PICK[S.kind].map(k=>`<button type="button" data-k="${k}">${T(ANS[k].t)}</button>`).join('');$('.ring.live').classList.add('ask');
+      const ch=new Promise(r=>pk.querySelectorAll('button').forEach(b=>b.onclick=()=>{tap();r(b.dataset.k)}));
+      let k=await Promise.race([ch,hp,wait(9000).then(()=>'hello')]);ok();
+      if(k==='hello'){await line('hello');ok();k=await Promise.race([ch,hp,wait(7000).then(()=>'gone')]);ok()}
+      pk.innerHTML='';$('.ring.live')?.classList.remove('ask');
+      if(k&&!hang){if(ANS[k].t){acts.said=T(ANS[k].t);sub(acts.said,1);await Promise.race([hp,wait(1500)]);ok()}if(!hang)await line(k);ok()}}
+    clearInterval(tm);const e=clk();tone(480,0,.16,.1);tone(480,.24,.16,.1);talk=false;sub('انتهت المكالمة');$('#hang').style.visibility='hidden';$('#tm').textContent=e;await wait(1300);ok();return true
+  }finally{clearInterval(tm);clearInterval(wv);VO.pause()}}
 function finish(){app.className='is-end';$('#endtag').textContent=`${T(S.job)}، ${S.tag}`;$('#p1').textContent=T('وصلك خلال ثلاث أيام، وما {احتجت|احتجتي} تسأل{|ين}');$('#p2').textContent=T(S.why);$('#p3').textContent=T(S.good);$('#p4').textContent=T(S.next);
   const f=g==='f'?'ي':'',odd=acts.hang>1?`قفلت${f} في وجهه مرتين، ومع كذا وصلك الرد. `:acts.del>1?`حذفت${f} الإيميل مرتين، ومع كذا وصلك الرد. `:acts.hang?`قفلت${f} الخط ورجع يتصل. `:acts.no?`ما رديت${f} على المكالمة، والرد وصلك مكتوب. `:'';const n=store.get('seen',[]).length;$('#cnt').textContent=odd+(n>=SCENES.length?'شفت كل الردود، وكل مرشح يستاهل واحد منها.':`شفت${g==='f'?'ي':''} ${n} من ${SCENES.length} ردود. كل مرة يوصلك رد مختلف.`);$('#end').hidden=false;$('#end').scrollTop=0;$('#again').focus({preventScroll:true})}
 function toHome(){run++;ringOff();app.className='is-home';$('#home').hidden=false;$('#end').hidden=true;$('#s1').hidden=false;$('#s2').hidden=true;fi=-1;scr.style.visibility='hidden';mode='';cap.classList.remove('v')}
@@ -171,7 +187,7 @@ $('#back').onclick=()=>{$('#s1').hidden=false;$('#s2').hidden=true};
 $('#nm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('#again').onclick=()=>{tap();start()};
 $('#copy').onclick=async()=>{const t=`الموضوع: ${T(S.head)}\n\nأهلا [اسم المرشح]،\n\n${T(S.lead)}\n\nسبب القرار: ${T(S.why)}\n\nأقوى شي عندك: ${T(S.good)}\n\nشي يقويك أكثر: ${T(S.grow)}\n\nالخطوة الجاية: ${T(S.next)}\n\nشكرا على وقتك وثقتك.\n[اسمك]`;toast(await clip(t)?'انتسخ القالب، عدل عليه وأرسله':'ما قدرنا ننسخ من هذا المتصفح')};
-$('#share').onclick=async()=>{const u='https://thameralshehri.sa/alo/';if(navigator.share){try{await navigator.share({title:'وصلك الرد',text:'قابلت قبل كم يوم. جوالك يرن. قبول أو اعتذار؟',url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await clip(u)?'انتسخ الرابط':u)};
+$('#share').onclick=async()=>{const u='https://alo.thameralshehri.sa/';if(navigator.share){try{await navigator.share({title:'وصلك الرد',text:'سويت مقابلة وظيفية قبل كم يوم. جوالك يرن. قبول أو اعتذار؟',url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await clip(u)?'انتسخ الرابط':u)};
 scr.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 size();Object.assign(cam,homeCam());plate('sun').then(()=>{requestAnimationFrame(tick);app.classList.add('rdy')},()=>toast('تعذر تحميل المشهد، حدث الصفحة'));
 if(location.hash==='#dbg')window.__r={get s(){return S},set(i){store.set('bag',[i])},cam,get fi(){return fi},set fi(v){fi=v},get seq(){return seq}};

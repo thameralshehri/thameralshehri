@@ -88,3 +88,8 @@ h2{font-size:19px;font-weight:500;margin:0 0 12px}
 .mail.gone{transition:transform .42s cubic-bezier(.6,0,.9,.4),opacity .42s;transform:translate(120px,360px) scale(.05) rotate(14deg);opacity:0}
 #scr{background:#24120f}
 .is-run #toast{bottom:auto;top:56%}
+
+.card img{object-position:50% 0}
+.pk{align-self:stretch;display:grid;gap:10px;margin:0 6px 20px}.pk button{min-height:56px;border-radius:28px;background:rgba(255,240,215,.16);border:1.5px solid rgba(255,240,215,.4);font-size:20px;font-weight:500;padding:4px 16px;animation:up .45s var(--e) both}.pk button:nth-child(2){animation-delay:.08s}.pk button:nth-child(3){animation-delay:.16s}
+.ask .sub{font-size:22px;opacity:.75}.sub{padding:0 4px}.sub .meq{background:#efc987;color:#2a1709;border-radius:24px;padding:10px 22px;margin:auto}.sub span{margin:auto}
+.is-home .vig{background:linear-gradient(to top,rgba(14,7,3,.96) 0,rgba(14,7,3,.84) 44%,rgba(14,7,3,.35) 66%,rgba(14,7,3,.2) 100%)}
