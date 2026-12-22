@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>وصلك الرد · ثامر الشهري</title>
+<meta name="description" content="قابلت قبل كم يوم، والحين أنت في الصالة والجوال على الطاولة. تجربة تفاعلية عن الرد اللي يستاهله كل مرشح.">
+<meta name="theme-color" content="#120b07">
+<link rel="canonical" href="https://thameralshehri.sa/reply/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://thameralshehri.sa/reply/">
+<meta property="og:title" content="وصلك الرد"><meta property="og:description" content="قابلت قبل كم يوم. جوالك يرن. قبول أو اعتذار؟">
+<meta property="og:image" content="https://thameralshehri.sa/reply/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="img/sun.webp" as="image"><link rel="preload" href="../fonts/thmanyah-serif-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head><body>
+<main id="app" class="is-home">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="scr" aria-live="off" inert></div>
+  <canvas id="fg" aria-hidden="true"></canvas>
+  <div class="vig" aria-hidden="true"></div>
+
+  <button id="mute" class="ic" type="button" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <a id="site" class="ic" href="https://thameralshehri.sa/" aria-label="موقع ثامر الشهري"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg></a>
+
+  <section id="home" class="panel" aria-labelledby="ttl">
+    <h1 id="ttl">وصلك الرد</h1>
+    <p class="lead">قابلت قبل كم يوم. الحين أنت في الصالة، والجوال قدامك على الطاولة.</p>
+    <div class="step" id="s1">
+      <h2>من أنت؟</h2>
+      <div class="cards"><button type="button" class="card" data-g="m"><img src="img/card-m.webp" alt="" width="360" height="300"><b>مرشح</b></button><button type="button" class="card" data-g="f"><img src="img/card-f.webp" alt="" width="360" height="300"><b>مرشحة</b></button></div>
+    </div>
+    <div class="step" id="s2" hidden>
+      <h2 id="q2">كيف تحب يوصلك الرد؟</h2>
+      <div class="cards two"><button type="button" class="card row" data-c="call"><svg viewBox="0 0 24 24"><path d="M6.5 3.5l3 .8 1.2 4-2 1.6a12 12 0 005.4 5.4l1.6-2 4 1.2.8 3c-.3 1.7-1.6 3-3.3 3C10.3 20.500 3.500 13.700 3.500 6.800c0-1.700 1.300-3 3-3.300z"/></svg><b>اتصال</b><small>ترد وتسمع النتيجة</small></button><button type="button" class="card row" data-c="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg><b>إيميل</b><small>تفتحه وتقراه على راحتك</small></button></div>
+      <label class="nm"><span>اسمك الأول، اختياري</span><input id="nm" maxlength="18" autocomplete="given-name" enterkeyhint="done"></label>
+      <button type="button" class="lnk" id="back">رجوع</button>
+    </div>
+  </section>
+
+  <div id="cap" aria-live="polite"><b></b><span></span></div>
+  <button id="cta" class="btn" type="button" hidden></button>
+  <button id="skip" class="lnk" type="button" hidden>تخطي</button>
+  <div id="load" hidden><i></i><span>لحظة</span></div>
+
+  <section id="end" class="panel" hidden aria-labelledby="endt">
+    <p class="tag" id="endtag"></p>
+    <h2 id="endt">كذا المفروض يوصل الرد</h2>
+    <ul><li><b>بسرعة</b><span id="p1"></span></li><li><b>بسبب واضح</b><span id="p2"></span></li><li><b>بنقطة قوة</b><span id="p3"></span></li><li><b>بخطوة بعدها</b><span id="p4"></span></li></ul>
+    <p class="note" id="cnt"></p>
+    <div class="btns"><button class="btn" type="button" id="again">جرب رد ثاني</button><button class="btn alt" type="button" id="copy">انسخ قالب الرد لشركتك</button></div>
+    <div class="links"><button class="lnk" type="button" id="share">شارك التجربة</button><a class="lnk" href="https://thameralshehri.sa/">من سوا هذا؟ ثامر الشهري</a></div>
+    <p class="fine">تجربة تخيلية. الأسماء والوظائف للتوضيح ولا تمثل عروض وظيفية، والصوت مولد بالذكاء الاصطناعي.</p>
+  </section>
+  <div id="toast" role="status"></div>
+  <div id="rot"><p>لف جوالك بالطول عشان تبدأ التجربة</p></div>
+  <noscript><p class="ns">التجربة تحتاج تشغيل JavaScript في المتصفح.</p></noscript>
+</main>
+<script src="data.js?v=1"></script><script src="app.js?v=1"></script>
+</body></html>
