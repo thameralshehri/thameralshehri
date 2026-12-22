@@ -111,8 +111,8 @@ async function fade(k,ms){if(k===cur)return;nxt=k;const t0=performance.now();awa
 class Stop extends Error{}
 /* الصوت: عنصر واحد ينفتح مع اللمسة، وكل المقاطع تنزل قبل المكالمة */
 const blobs={};
-fetch('voice/t.json').then(r=>r.ok?r.json():null).then(j=>VT=j).catch(()=>{});
-const loadV=n=>blobs[n]??=VT&&VT[n]?fetch(`voice/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[n];return null}):Promise.resolve(null);
+fetch('voice/t.json?v=6').then(r=>r.ok?r.json():null).then(j=>VT=j).catch(()=>{});
+const loadV=n=>blobs[n]??=VT&&VT[n]?fetch(`voice/${n}.mp3?v=6`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[n];return null}):Promise.resolve(null);
 function unlock(){VO.muted=true;VO.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=VO.play();p&&p.then(()=>VO.pause()).catch(()=>{});for(const k in blobs)blobs[k].then(v=>v===null&&delete blobs[k])}
 /* يشغل مقطع ويمشي الكلام معه. اذا ما فيه صوت او علق يكمل بالنص. يرجع رقم الجملة اللي وقف عندها */
 async function say(n,L,sub,stop,from=0){const u=await Promise.race([loadV(n),wait(4000).then(()=>null)]);let at=from,off=false;stop.then(()=>off=true);await 0;if(off)return at;
