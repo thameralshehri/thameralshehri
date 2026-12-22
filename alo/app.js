@@ -187,7 +187,7 @@ $('#back').onclick=()=>{$('#s1').hidden=false;$('#s2').hidden=true};
 $('#nm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('#again').onclick=()=>{tap();start()};
 $('#copy').onclick=async()=>{const t=`الموضوع: ${T(S.head)}\n\nأهلا [اسم المرشح]،\n\n${T(S.lead)}\n\nسبب القرار: ${T(S.why)}\n\nأقوى شي عندك: ${T(S.good)}\n\nشي يقويك أكثر: ${T(S.grow)}\n\nالخطوة الجاية: ${T(S.next)}\n\nشكرا على وقتك وثقتك.\n[اسمك]`;toast(await clip(t)?'انتسخ القالب، عدل عليه وأرسله':'ما قدرنا ننسخ من هذا المتصفح')};
-$('#share').onclick=async()=>{const u='https://alo.thameralshehri.sa/';if(navigator.share){try{await navigator.share({title:'ألو؟',text:'سويت مقابلة وظيفية قبل كم يوم. جوالك يرن. قبول أو اعتذار؟',url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await clip(u)?'انتسخ الرابط':u)};
+$('#share').onclick=async()=>{const u='https://alo.thameralshehri.sa/';if(navigator.share){try{await navigator.share({title:'انقبلت ولالا؟',text:'سويت مقابلة وظيفية قبل كم يوم. جوالك يرن الحين. انقبلت ولالا؟',url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await clip(u)?'انتسخ الرابط':u)};
 scr.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 size();Object.assign(cam,homeCam());plate('sun').then(()=>{requestAnimationFrame(tick);app.classList.add('rdy')},()=>toast('تعذر تحميل المشهد، حدث الصفحة'));
 if(location.hash==='#dbg')window.__r={get s(){return S},set(i){store.set('bag',[i])},cam,get fi(){return fi},set fi(v){fi=v},get seq(){return seq}};
