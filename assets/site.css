@@ -252,7 +252,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   .filters{margin:0;padding:0}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
   .proj{grid-column:span 2}.proj--feature{grid-column:span 3}.proj--lead{grid-column:1/-1}.proj--lead .proj__media{aspect-ratio:21/9}
-  .proj:nth-last-child(-n+2){grid-column:span 3}
 }
 
 /* creds */
@@ -470,3 +469,11 @@ body{font-feature-settings:"calt" 0}
 @media (min-width:900px){.hero__figure{width:min(48vw,660px,calc(100svh - 330px))}}
 @media (max-width:899px){.hero__claim{margin-bottom:12px}}
 @media (min-width:900px) and (max-width:1199px){.hero__details{display:none}}
+
+/* second launch: alo.thameralshehri.sa */
+.launch--alo{color:var(--ink);background:rgba(9,15,26,.72);border:1.5px solid rgba(216,179,110,.6);box-shadow:none}
+.launch--alo .launch__play{background:var(--gold-ink);color:#120D04}
+.launch--alo .launch__play svg{margin:0;width:22px;height:22px}
+.launch--alo .launch__play::after{display:none}
+@media (hover:hover){.launch--alo:hover{box-shadow:0 14px 40px -14px rgba(216,179,110,.45);border-color:var(--gold-ink)}}
+@media (min-width:700px) and (max-width:999px){.proj:last-child{grid-column:1/-1}.proj:last-child .proj__media{aspect-ratio:2/1}}
